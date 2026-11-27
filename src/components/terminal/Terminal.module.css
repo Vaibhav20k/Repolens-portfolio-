@@ -32,7 +32,7 @@
   height: 12px;
   border-radius: 50%;
   border: none;
-  cursor: none; /* Let CustomCursor handle it */
+  cursor: auto;
 }
 
 .closeBtn {
@@ -163,7 +163,7 @@
   letter-spacing: 2px;
   font-weight: 500;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-  cursor: none; /* Let CustomCursor take over */
+  cursor: auto;
   transition: var(--transition-smooth);
 }
 
@@ -295,9 +295,9 @@
 }
 
 .intentPORTFOLIO {
-  background: rgba(232, 71, 42, 0.1);
+  background: rgb(var(--accent-rgb) / 0.1);
   color: var(--color-accent);
-  border-color: rgba(232, 71, 42, 0.3);
+  border-color: rgb(var(--accent-rgb) / 0.3);
 }
 
 .intentREPOSITORY {
@@ -326,7 +326,7 @@
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 6px;
-  cursor: none !important; /* Let CustomCursor blend */
+  cursor: auto;
   transition: all 0.2s ease;
 }
 
@@ -362,7 +362,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   padding: 2px 6px;
-  cursor: none !important;
+  cursor: auto;
   margin-left: auto; /* Push to the right */
   transition: all 0.2s ease;
 }
@@ -410,3 +410,17 @@
   background: linear-gradient(135deg, transparent 40%, rgba(0, 255, 65, 0.3) 100%);
 }
 
+
+/* Chat / Voice switch in the title bar */
+.modeTabs { display: inline-flex; gap: 2px; margin-left: 0.6rem; padding: 2px; border: 1px solid var(--color-line-strong); border-radius: 999px; }
+.modeTab {
+  padding: 0.15rem 0.7rem;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-terminal);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.modeTab[aria-selected='true'] { background: var(--color-accent); color: var(--color-bg); }

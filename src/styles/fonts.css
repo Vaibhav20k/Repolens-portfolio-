@@ -4,16 +4,17 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-primary);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
 
-code, pre, .terminal-text {
+code, pre, .mono, .terminal-text {
   font-family: var(--font-terminal);
-  font-size: var(--text-terminal);
 }

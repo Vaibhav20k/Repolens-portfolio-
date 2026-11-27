@@ -1,0 +1,38 @@
+.skills { margin-top: 1.5rem; }
+
+.stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0.5rem 0 0.2rem;
+  overflow: visible;
+}
+
+.panel {
+  margin-top: 0.6rem;
+  padding: 1.3rem 1.5rem 1.5rem;
+  min-height: 150px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 14px;
+}
+.cmd {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-terminal);
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+.cmd span { color: var(--color-accent); }
+.cmd em {
+  margin-left: 0.8rem;
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+.plain {
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: clamp(15px, 1.5vw, 20px);
+  line-height: 1.9;
+  color: var(--color-text-primary);
+}

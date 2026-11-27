@@ -11,6 +11,10 @@ module.exports = {
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   settings: { react: { version: '18.2' } },
   plugins: ['react-refresh'],
+  overrides: [
+    // server-side code: Vercel functions and the Vite config run in Node
+    { files: ['api/**/*.js', 'vite.config.js', 'seo/**/*.js'], env: { node: true } },
+  ],
   rules: {
     'react/jsx-no-target-blank': 'off',
     'react-refresh/only-export-components': 'off',

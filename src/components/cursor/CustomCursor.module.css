@@ -1,50 +1,25 @@
-.cursorContainer {
+.ring {
   position: fixed;
   top: 0;
   left: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  z-index: 1000000;
-}
-
-.cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  background-color: var(--color-cursor);
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1.5px solid var(--color-accent);
   border-radius: 50%;
-  transform: translate(-50%, -50%) scale(1);
-  box-shadow: 0 0 10px rgba(232, 71, 42, 0.4);
-  mix-blend-mode: difference; /* For premium visual overlay inversion */
-  transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              height 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              background-color 0.3s ease,
-              box-shadow 0.3s ease,
-              border 0.3s ease,
-              transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.clickable {
-  width: 60px;
-  height: 60px;
-  background-color: rgba(232, 71, 42, 0.15);
-  border: 1px solid var(--color-cursor);
-  mix-blend-mode: normal;
-  box-shadow: 0 0 25px rgba(232, 71, 42, 0.6);
-}
-
-.text {
-  width: 60px;
-  height: 60px;
-  background-color: rgba(232, 71, 42, 0.9);
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
   mix-blend-mode: difference;
-  box-shadow: 0 0 35px rgba(232, 71, 42, 0.8);
+  transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease), opacity 0.2s, background 0.2s;
 }
+.ring[data-visible='true'] { opacity: 1; }
+.ring[data-hot='true'] {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  background: rgb(var(--accent-rgb) / 0.15);
+}
+.ring[data-down='true'] { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
 
-.clicked {
-  transform: translate(-50%, -50%) scale(0.75);
-  box-shadow: 0 0 15px rgba(232, 71, 42, 0.8);
-}
+@media (pointer: coarse) { .ring { display: none; } }

@@ -1,41 +1,56 @@
 :root {
-  /* Colors */
-  --color-bg: #0a0a0a;
-  --color-bg-secondary: #111111;
-  --color-accent: #E8472A;
-  --color-accent-hover: #FF5733;
-  --color-text-primary: #F5F0E8;
-  --color-text-secondary: #8A8474;
-  --color-text-muted: #3D3D3D;
+  /* ── Palette: warm black · paper white · signal orange ───────────── */
+  --color-bg: #0b0a09;
+  --color-bg-secondary: #131210;
+  --color-surface: #181614;
+  --color-paper: #f2eee7;          /* light "quick view" side */
+  --color-ink: #141210;            /* text on paper */
+  --color-ink-muted: #6f6a62;
+
+  --accent-rgb: 200 245 96;        /* r g b, overwritten per visit by src/theme/accent.js */
+  --color-accent: #c8f560;         /* primary lime */
+  --color-accent-ink: #4a6612;     /* accent text on light paper */
+  --color-accent-hover: #dcfb85;
+  --color-accent-soft: rgb(var(--accent-rgb) / 0.12);
+  --color-accent-line: rgb(var(--accent-rgb) / 0.35);
+  --color-amber: #e6f9b0;          /* pale lime for highlights */
+
+  --color-text-primary: #f5f0e8;
+  --color-text-secondary: #a39d92;
+  --color-text-muted: #857f75;
+  --color-line: rgba(245, 240, 232, 0.08);
+  --color-line-strong: rgba(245, 240, 232, 0.16);
+
   --color-terminal-bg: #000000;
-  --color-terminal-text: #00FF41;
-  --color-cursor: #E8472A;
+  --color-terminal-text: #4ade80;
+  --color-cursor: #c8f560;
 
-  /* Fonts */
-  --font-primary: 'Space Grotesk', sans-serif;
-  --font-secondary: 'Roboto Flex', sans-serif;
-  --font-terminal: 'JetBrains Mono', monospace;
-  --font-body: 'Inter', sans-serif;
+  /* ── Type ────────────────────────────────────────────────────────── */
+  --font-primary: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-secondary: var(--font-primary);
+  --font-body: var(--font-primary);
+  --font-terminal: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Font Sizes */
-  --text-hero: clamp(4rem, 10vw, 9rem);
-  --text-display: clamp(3rem, 7vw, 7rem);
+  --text-hero: clamp(3.2rem, 8vw, 7.5rem);
+  --text-display: clamp(2.6rem, 6vw, 5.5rem);
   --text-heading: clamp(1.5rem, 3vw, 2.5rem);
   --text-body: 1rem;
-  --text-label: 0.75rem;
-  --text-terminal: 1.05rem;
+  --text-label: 0.72rem;
+  --text-terminal: 0.95rem;
 
-  /* Grid & Spacing */
+  /* ── Spacing ─────────────────────────────────────────────────────── */
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 2rem;
   --spacing-lg: 4rem;
   --spacing-xl: 8rem;
 
-  /* Transitions */
-  --transition-smooth: all 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+  --nav-h: 72px;
+
+  --ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --transition-smooth: all 0.3s var(--ease);
   --transition-fast: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  
-  /* Borders */
-  --border-primary: 1px solid rgba(255, 255, 255, 0.06);
+
+  --border-primary: 1px solid var(--color-line);
+  --radius: 10px;
 }

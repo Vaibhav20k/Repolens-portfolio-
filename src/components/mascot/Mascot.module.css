@@ -1,11 +1,13 @@
 .mascotContainer {
   position: fixed;
-  top: 20px;
-  left: 20px;
+  top: 4px;
+  left: clamp(0.5rem, 3vw, 2rem);
   width: 70px;
   height: 70px;
-  z-index: 900;
-  cursor: none; /* Let CustomCursor take over */
+  z-index: 1001;
+  cursor: pointer;
+  transform-origin: top left;
+  zoom: 0.8;
   perspective: 400px;
   user-select: none;
 }

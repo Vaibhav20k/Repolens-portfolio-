@@ -35,13 +35,13 @@ export class ErrorBoundary extends React.Component {
           textAlign: 'center'
         }}>
           <div style={{
-            background: 'rgba(232, 71, 42, 0.05)',
-            border: '1px solid #E8472A',
+            background: 'rgb(var(--accent-rgb) / 0.05)',
+            border: '1px solid var(--color-accent, #c8f560)',
             borderRadius: '16px',
             padding: '40px',
             maxWidth: '600px',
             width: '100%',
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 20px rgba(232, 71, 42, 0.1)'
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 20px rgb(var(--accent-rgb) / 0.1)'
           }}>
             <span style={{ fontSize: '3rem', display: 'block', marginBottom: '20px' }}>⚠️</span>
             <h1 style={{ fontSize: '1.8rem', fontWeight: '700', marginBottom: '16px', letterSpacing: '-0.5px' }}>
@@ -64,13 +64,13 @@ export class ErrorBoundary extends React.Component {
               marginBottom: '32px',
               maxHeight: '150px'
             }}>
-              <span style={{ color: '#E8472A' }}>[EXC_TRACE]:</span> {this.state.error?.toString() || 'Unknown Exception'}
+              <span style={{ color: 'var(--color-accent, #c8f560)' }}>[EXC_TRACE]:</span> {this.state.error?.toString() || 'Unknown Exception'}
             </div>
 
             <button
               onClick={this.handleReset}
               style={{
-                background: '#E8472A',
+                background: 'var(--color-accent, #c8f560)',
                 border: 'none',
                 borderRadius: '6px',
                 color: '#ffffff',
@@ -81,10 +81,10 @@ export class ErrorBoundary extends React.Component {
                 letterSpacing: '0.5px',
                 cursor: 'pointer',
                 transition: 'background 0.2s ease',
-                boxShadow: '0 4px 14px rgba(232, 71, 42, 0.3)'
+                boxShadow: '0 4px 14px rgb(var(--accent-rgb) / 0.3)'
               }}
               onMouseEnter={(e) => e.target.style.background = '#FF5733'}
-              onMouseLeave={(e) => e.target.style.background = '#E8472A'}
+              onMouseLeave={(e) => e.target.style.background = 'var(--color-accent, #c8f560)'}
             >
               REBOOT EXPERIENCE
             </button>

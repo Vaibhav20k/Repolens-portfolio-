@@ -1,0 +1,31 @@
+/* Two faces stacked in one box. The front (ProfileCard) sets the size; the back fills it. */
+.wrap {
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+  cursor: pointer;
+  border-radius: 26px;
+  outline: none;
+}
+.wrap:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; }
+
+.front,
+.back { transition: opacity 0.35s ease, visibility 0s linear 0s; }
+.front { position: relative; }
+.back {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.wrap[data-flipped] .front { opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
+.wrap[data-flipped] .back { opacity: 1; visibility: visible; transition: opacity 0.35s ease, visibility 0s linear 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .front,
+  .back,
+  .wrap[data-flipped] .front,
+  .wrap[data-flipped] .back { transition: none; }
+}

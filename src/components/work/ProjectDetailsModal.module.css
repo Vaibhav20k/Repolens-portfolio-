@@ -27,13 +27,13 @@
   width: 100%;
   max-width: 1050px;
   max-height: 88vh;
-  background: #111111;
+  background: #131210;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 2.75rem 2.5rem;
   box-shadow: 
     0 30px 90px rgba(0, 0, 0, 0.9),
-    0 0 50px rgba(255, 46, 46, 0.12);
+    0 0 50px rgb(var(--accent-rgb) / 0.12);
   box-sizing: border-box;
   overflow-y: auto;
 }
@@ -43,14 +43,14 @@
   width: 6px;
 }
 .cardContainer::-webkit-scrollbar-track {
-  background: #111111;
+  background: #131210;
 }
 .cardContainer::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.15);
   border-radius: 3px;
 }
 .cardContainer::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent, #ff2e2e);
+  background: var(--color-accent, var(--color-accent));
 }
 
 /* Close Button (Top-Right) */
@@ -74,9 +74,9 @@
 }
 
 .closeBtn:hover {
-  background: rgba(255, 46, 46, 0.18);
-  color: #ff2e2e;
-  border-color: rgba(255, 46, 46, 0.4);
+  background: rgb(var(--accent-rgb) / 0.18);
+  color: var(--color-accent);
+  border-color: rgb(var(--accent-rgb) / 0.4);
   transform: rotate(90deg);
 }
 
@@ -99,11 +99,11 @@
 .typeBadge {
   font-family: var(--font-terminal, monospace);
   font-size: 0.72rem;
-  color: var(--color-accent, #ff2e2e);
+  color: var(--color-accent, var(--color-accent));
   letter-spacing: 2px;
   text-transform: uppercase;
-  background: rgba(255, 46, 46, 0.08);
-  border: 1px solid rgba(255, 46, 46, 0.25);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border: 1px solid rgb(var(--accent-rgb) / 0.25);
   padding: 4px 12px;
   border-radius: 4px;
 }
@@ -147,7 +147,7 @@
 .detailLabel {
   font-family: var(--font-terminal, monospace);
   font-size: 0.68rem;
-  color: var(--color-accent, #ff2e2e);
+  color: var(--color-accent, var(--color-accent));
   letter-spacing: 1.5px;
   font-weight: 600;
 }
@@ -172,7 +172,7 @@
 .techStackHeader {
   font-family: var(--font-terminal, monospace);
   font-size: 0.72rem;
-  color: var(--color-accent, #ff2e2e);
+  color: var(--color-accent, var(--color-accent));
   letter-spacing: 2px;
   font-weight: 600;
 }
@@ -196,8 +196,8 @@
 }
 
 .techChip:hover {
-  border-color: var(--color-accent, #ff2e2e);
-  background: rgba(255, 46, 46, 0.08);
+  border-color: var(--color-accent, var(--color-accent));
+  background: rgb(var(--accent-rgb) / 0.08);
 }
 
 /* Grouped Stack Breakdown */
@@ -208,7 +208,7 @@
   background: rgba(0, 0, 0, 0.35);
   border-radius: 6px;
   padding: 0.75rem 1rem;
-  border-left: 2px solid var(--color-accent, #ff2e2e);
+  border-left: 2px solid var(--color-accent, var(--color-accent));
 }
 
 .groupItem {
@@ -237,8 +237,8 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.85rem 2.25rem;
-  background-color: var(--color-accent, #ff2e2e);
-  color: #ffffff;
+  background-color: var(--color-accent, var(--color-accent));
+  color: #0b0a09;
   font-family: var(--font-primary, sans-serif);
   font-size: 0.95rem;
   font-weight: 600;
@@ -246,16 +246,16 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 6px;
   cursor: pointer;
-  box-shadow: 0 6px 22px rgba(255, 46, 46, 0.35);
+  box-shadow: 0 6px 22px rgb(var(--accent-rgb) / 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   user-select: none;
   outline: none;
 }
 
 .knowMoreButton:hover {
-  background-color: #e02424;
+  background-color: var(--color-accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(255, 46, 46, 0.5);
+  box-shadow: 0 10px 30px rgb(var(--accent-rgb) / 0.5);
 }
 
 .knowMoreButton:active {
@@ -287,7 +287,7 @@
   aspect-ratio: 16 / 11;
   border-radius: 12px;
   overflow: hidden;
-  background: #181818;
+  background: #181614;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
 }
@@ -312,11 +312,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #181818 0%, #262626 100%);
+  background: linear-gradient(135deg, #181614 0%, #22201d 100%);
 }
 
 .fallbackLetter {
-  font-family: Impact, sans-serif;
+  font-family: var(--font-primary);
   font-size: 3.5rem;
   color: rgba(255, 255, 255, 0.2);
 }

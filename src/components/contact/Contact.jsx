@@ -1,81 +1,55 @@
 import React from 'react'
-import styles from './Contact.module.css'
 import { portfolioData } from '../../data/portfolioData'
+import styles from './Contact.module.css'
+import Blueprint from '../blueprint/Blueprint'
+import { contactLinks, WhatsAppIcon, PhoneIcon } from '../dock/ContactDock'
 
 export default function Contact() {
-  const { contact } = portfolioData
+  const { contact, fullName } = portfolioData
+  const links = contactLinks()
+  const socials = [
+    { label: 'GitHub', href: contact.github },
+    { label: 'LinkedIn', href: contact.linkedin },
+    { label: 'Instagram', href: contact.instagram },
+    { label: 'Blog', href: 'https://vaibhav20k.github.io/blog/' },
+  ]
 
   return (
-    <section id="contact" className={styles.contactSection}>
-      <div className={styles.sectionHeader}>
-        <div className="uppercase-spaced">C O N N E C T</div>
+    <section id="contact" className={styles.contact} aria-labelledby="contact-title">
+      <div className="section-label"><b>04</b> Contact</div>
+      <h2 id="contact-title" className={styles.big}>
+        Let's build<br />something <span>real.</span>
+      </h2>
+
+      <a href={`mailto:${contact.email}`} className={styles.mail}>
+        {contact.email}<span aria-hidden="true">↗</span>
+      </a>
+
+      <div className={styles.actions}>
+        <a className={styles.action} href={links.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp me</a>
+        <a className={styles.action} href={links.call}><PhoneIcon /> Call me <small>{links.pretty}</small></a>
       </div>
 
-      <div className={styles.connectGrid}>
-        {/* Left Column: Social Links with Arrows */}
-        <div className={styles.socialColumn}>
-          <a 
-            href={contact.github} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className={styles.socialLink}
-          >
-            <span className={styles.arrow}>→</span>
-            <span className={styles.label}>GITHUB</span>
-          </a>
-          <a 
-            href={contact.linkedin} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className={styles.socialLink}
-          >
-            <span className={styles.arrow}>→</span>
-            <span className={styles.label}>LINKEDIN</span>
-          </a>
-          <a 
-            href={contact.instagram} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className={styles.socialLink}
-          >
-            <span className={styles.arrow}>→</span>
-            <span className={styles.label}>INSTAGRAM</span>
-          </a>
-        </div>
+      <Blueprint tag="CARD"><div className={styles.grid}>
+        <ul className={styles.socials}>
+          {socials.map((s) => (
+            <li key={s.label}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer me">
+                {s.label}<span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <dl className={styles.details}>
+          <div><dt>Phone</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></dd></div>
+          <div><dt>Location</dt><dd>{contact.location} · IST (UTC+5:30)</dd></div>
+          <div><dt>Résumé</dt><dd><a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a></dd></div>
+        </dl>
+      </div></Blueprint>
 
-        {/* Right Column: Direct Contact Details */}
-        <div className={styles.detailsColumn}>
-          <div className={styles.contactGroup}>
-            <div className={styles.groupLabel}>GET IN TOUCH</div>
-            <a href={`mailto:${contact.email}`} className={styles.groupValue}>
-              {contact.email}
-            </a>
-          </div>
-
-          <div className={styles.contactGroup}>
-            <div className={styles.groupLabel}>PHONE</div>
-            <a href={`tel:${contact.phone}`} className={styles.groupValue}>
-              {contact.phone}
-            </a>
-          </div>
-
-          <div className={styles.contactGroup}>
-            <div className={styles.groupLabel}>LOCATION</div>
-            <div className={styles.locationValue}>
-              {contact.location}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer copyright */}
       <footer className={styles.footer}>
-        <div className={styles.footerLeft}>
-          <span>Vaibhav Kandpal</span>
-        </div>
-        <div className={styles.footerRight}>
-          <span>since 2025</span>
-        </div>
+        <span>© {new Date().getFullYear()} {fullName}</span>
+        <span>Built in Delhi · vaibhavos.indevs.in</span>
       </footer>
     </section>
   )

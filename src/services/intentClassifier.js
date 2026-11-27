@@ -15,31 +15,24 @@ Respond with only the label (GENERAL, PORTFOLIO, or REPOSITORY). No explanation.
 
 Question: `
 
-export async function classifyIntent(query, apiKey) {
-  if (!apiKey) {
-    console.warn('API Key missing; defaulting classification to PORTFOLIO.')
-    return 'PORTFOLIO'
-  }
-
+export async function classifyIntent(query) {
   try {
     const response = await fetch(AI_CONFIG.baseUrl, {
       method: 'POST',
-      headers: AI_CONFIG.getHeaders(apiKey),
+      headers: AI_CONFIG.headers,
       body: JSON.stringify({
-        model: AI_CONFIG.classifierModel,
+        kind: 'classify',
         messages: [
           {
             role: 'user',
             content: `${CLASSIFICATION_PROMPT}"${query}"`
           }
-        ],
-        temperature: 0,
-        max_tokens: 10
+        ]
       })
     })
 
     if (!response.ok) {
-      throw new Error(`OpenRouter returned status: ${response.status}`)
+      throw new Error(`AI service returned status: ${response.status}`)
     }
 
     const result = await response.json()

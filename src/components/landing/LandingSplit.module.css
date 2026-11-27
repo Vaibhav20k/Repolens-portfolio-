@@ -1,0 +1,186 @@
+/* Prototype landing: two worlds, one seam. --split (set from JS) is the seam's x position. */
+.root {
+  --split: 50%;
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-terminal);
+}
+
+/* dark developer world, shown left of the seam */
+.dev {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 20% 100%, rgb(var(--accent-rgb) / 0.16), transparent 70%),
+    var(--color-bg);
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.rainCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* paper recruiter world, shown right of the seam */
+.rec {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(20, 18, 16, 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(20, 18, 16, 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--color-paper);
+  clip-path: inset(0 0 0 var(--split));
+}
+
+/* the face is one portrait drawn twice and cut at the seam */
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+.face figure { width: min(52vw, 640px, 92vh); margin-bottom: clamp(70px, 11vh, 110px) !important; max-height: none; margin: 0; }
+.face figcaption { display: none; }
+.faceDev { clip-path: inset(0 calc(100% - var(--split)) 0 0); opacity: 0.92; }
+.faceRec { clip-path: inset(0 0 0 var(--split)); filter: invert(1) grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: 0.85; }
+
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-accent);
+  box-shadow: 0 0 24px 2px rgb(var(--accent-rgb) / 0.7), -3px 0 0 rgba(255, 0, 90, 0.55), 3px 0 0 rgba(0, 220, 255, 0.55);
+}
+
+.rail {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px clamp(20px, 4vw, 56px);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+/* huge title: difference blending flips it to ink on the paper half */
+.head {
+  position: absolute;
+  top: clamp(52px, 8vh, 90px);
+  left: 0; right: 0;
+  text-align: center;
+  mix-blend-mode: difference;
+  color: #fff;
+  pointer-events: none;
+}
+.hint { margin: 0.7rem 0 0; font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(2.4rem, 7.2vw, 6.6rem);
+  line-height: 0.9;
+  white-space: nowrap;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: -4px 0 rgba(255, 0, 90, 0.9), 4px 0 rgba(0, 220, 255, 0.9);
+  pointer-events: none;
+}
+
+/* the two big click areas */
+.half {
+  position: absolute;
+  bottom: clamp(76px, 12vh, 120px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(36vw, 400px);
+  padding: 1rem 1.15rem 1.05rem;
+  border-radius: 14px;
+  border: 1.5px solid currentColor;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s var(--ease), background 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+}
+.half b { font-weight: 500; font-size: 0.92rem; line-height: 1.45; }
+.label { font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.1; }
+.half kbd {
+  position: absolute; top: 0.8rem; right: 0.9rem;
+  min-width: 1.7rem; padding: 0.1rem 0.45rem;
+  border: 1px solid currentColor; border-radius: 6px; opacity: 0.8;
+  font: inherit; font-size: 0.74rem; text-align: center;
+}
+/* the call to action line: reads as "press me" */
+.go {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 0.35rem; padding-top: 0.6rem;
+  border-top: 1px solid currentColor;
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.go i { font-style: normal; font-size: 1.15rem; animation: nudge 1.6s var(--ease) infinite; }
+@keyframes nudge { 0%, 60%, 100% { transform: translateX(0); } 80% { transform: translateX(6px); } }
+
+.halfDev { left: clamp(20px, 4vw, 56px); color: var(--color-accent); background: rgba(11, 10, 9, 0.78); }
+.halfDev b { color: var(--color-text-primary); }
+.halfRec { right: clamp(20px, 4vw, 56px); color: var(--color-ink); background: rgba(255, 255, 255, 0.7); }
+
+.half:hover, .half:focus-visible { transform: translateY(-5px); outline: none; }
+.halfDev:hover, .halfDev:focus-visible { background: var(--color-accent); color: #0b0a09; box-shadow: 0 10px 40px rgb(var(--accent-rgb) / 0.45); }
+.halfDev:hover b, .halfDev:focus-visible b { color: #0b0a09; }
+.halfRec:hover, .halfRec:focus-visible { background: var(--color-ink); color: #f5f0e8; box-shadow: 0 10px 40px rgba(20, 18, 16, 0.35); }
+.half:active { transform: translateY(-1px) scale(0.99); }
+
+.ask {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(420px, 86vw);
+  padding: 0.55rem 0.7rem 0.55rem 1rem;
+  background: rgba(11, 10, 9, 0.88);
+  border: 1px solid var(--color-accent-line);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  color: var(--color-accent);
+}
+.ask input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--color-text-primary); font: inherit; font-size: 0.85rem; }
+.ask button { width: 2rem; height: 2rem; border-radius: 50%; border: 0; background: var(--color-accent); color: var(--color-bg); cursor: pointer; font-weight: 700; }
+
+.foot {
+  position: absolute;
+  bottom: 6px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* phones: stack the two halves top and bottom is a later step; keep this usable meanwhile */
+@media (max-width: 720px) {
+  .half { width: 44vw; padding: 0.8rem 0.8rem 0.85rem; }
+  .half b { font-size: 0.74rem; }
+  .half kbd { display: none; }
+  .title { font-size: clamp(2rem, 10vw, 3.6rem); }
+}
+
+.root[data-leaving] .half,
+.root[data-leaving] .ask,
+.root[data-leaving] .title { opacity: 0; transition: opacity 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) { .half { transition: none; } .go i { animation: none; } }

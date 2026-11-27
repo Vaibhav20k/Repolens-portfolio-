@@ -1,0 +1,250 @@
+/* Concept A "Ingress": packets stream into a router and out along two routes.
+   Only transform and opacity animate in CSS; the stream itself is canvas 2D. */
+
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.rail {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 20px clamp(20px, 5vw, 72px);
+  font-family: var(--font-terminal);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── name block ───────────────────────────────────────────────────────── */
+.intro {
+  position: relative;
+  z-index: 2;
+  padding: 2.2rem clamp(20px, 5vw, 72px) 0;
+  pointer-events: none;
+}
+.cmd {
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.dollar { color: var(--color-accent); }
+.name {
+  margin: 0.3em 0 0.15em;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.roles {
+  margin: 0;
+  font-family: var(--font-terminal);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* ── router ───────────────────────────────────────────────────────────── */
+.routerWrap {
+  position: absolute;
+  left: 44%;
+  top: 56%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+}
+.router {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 190px;
+  padding: 1rem 1.2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent-line);
+  border-radius: var(--radius);
+  text-align: center;
+  font-family: var(--font-terminal);
+  transition: border-color 0.25s ease;
+}
+.router[data-state='quick'],
+.router[data-state='explore'],
+.router[data-state='leaving'] { border-color: var(--color-accent); }
+.routerLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+}
+.status {
+  font-size: 0.82rem;
+  color: var(--color-text-primary);
+}
+.pulse {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  opacity: 0;
+  pointer-events: none;
+  animation: ping 2.4s ease-out infinite;
+}
+@keyframes ping {
+  0% { opacity: 0.55; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+.cat {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ── routes ───────────────────────────────────────────────────────────── */
+.routes {
+  position: absolute;
+  right: clamp(24px, 6vw, 96px);
+  top: 56%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  width: min(34vw, 460px);
+  transform: translateY(-50%);
+}
+.route {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius);
+  color: inherit;
+  text-align: left;
+  font-family: var(--font-primary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, opacity 0.3s ease;
+}
+.route:hover,
+.route:focus-visible { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.route:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.route[data-dim] { opacity: 0.25; pointer-events: none; }
+.key {
+  flex: none;
+  min-width: 2.2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-accent-line);
+  border-radius: 6px;
+  font-family: var(--font-terminal);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--color-accent);
+}
+.route:hover .key,
+.route:focus-visible .key { background: var(--color-accent); color: var(--color-bg); }
+.routeText b {
+  display: block;
+  font-family: var(--font-terminal);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.routeText small {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-terminal);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+.term {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0.4rem 0.2rem;
+  background: none;
+  border: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-terminal);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.term:hover,
+.term:focus-visible { color: var(--color-accent-hover); }
+.keySm {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--color-accent-line);
+  border-radius: 4px;
+  color: var(--color-accent);
+  font-family: var(--font-terminal);
+  font-size: 0.72rem;
+}
+
+/* ── facts footer ─────────────────────────────────────────────────────── */
+.facts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding: 16px clamp(20px, 5vw, 72px) 20px;
+  font-family: var(--font-terminal);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.facts i { padding: 0 0.7rem; font-style: normal; color: var(--color-accent); }
+
+/* ── phone: the stream runs top to bottom, routes sit at the foot ─────── */
+@media (max-width: 720px) {
+  .routerWrap {
+    position: static;
+    transform: none;
+    align-self: center;
+    margin: 2.4rem 0 4.2rem;
+  }
+  .routes {
+    position: static;
+    transform: none;
+    width: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 0 clamp(20px, 5vw, 72px);
+  }
+  .route { flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 0.9rem; }
+  .routeText small { font-size: 0.7rem; }
+  .term { grid-column: 1 / -1; }
+  .cat { display: none; } /* the branches need that space on a phone */
+  /* keep the stream quiet behind the name block, full strength below it */
+  .canvas {
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.22) 36%, #000 58%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.22) 36%, #000 58%);
+  }
+  .facts { flex-direction: column; gap: 0.35rem; }
+  .facts i { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+  .router,
+  .route { transition: none; }
+}

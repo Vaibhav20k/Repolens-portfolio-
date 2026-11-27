@@ -1,15 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { motion, useMotionValue } from 'framer-motion'
+import { m, useMotionValue } from 'framer-motion'
 import styles from './Terminal.module.css'
 import { queryCopilot } from '../../services/copilotClient'
 import { portfolioData } from '../../data/portfolioData'
 import CopilotPanel from './CopilotPanel'
+import VoicePanel from '../voice/VoicePanel'
 import { fetchRepoReadme } from '../../services/githubClient'
 
-export default function TerminalWindow({ terminal, repos }) {
+export default function TerminalWindow({ terminal, repos, bootQuery }) {
   const [input, setInput] = useState('')
   const [isTyping, setIsTyping] = useState(false)
   const [lastIntent, setLastIntent] = useState('')
+  const [mode, setMode] = useState('chat') // 'chat' | 'voice'
   const [isPanelOpen, setIsPanelOpen] = useState(window.innerWidth > 768)
   const [commandHistory, setCommandHistory] = useState(() => {
     try {
@@ -52,6 +54,13 @@ export default function TerminalWindow({ terminal, repos }) {
     }
   }, [terminal.history, isTyping])
 
+  // The floating "ask my AI" button opens the terminal straight in voice mode
+  useEffect(() => {
+    const onMode = (e) => setMode(e.detail === 'voice' ? 'voice' : 'chat')
+    window.addEventListener('terminal-mode', onMode)
+    return () => window.removeEventListener('terminal-mode', onMode)
+  }, [])
+
   // Support custom event triggers (e.g. from Project Cards click)
   useEffect(() => {
     const handleQueryEvent = async (e) => {
@@ -72,6 +81,17 @@ export default function TerminalWindow({ terminal, repos }) {
     window.addEventListener('terminal-query', handleQueryEvent)
     return () => window.removeEventListener('terminal-query', handleQueryEvent)
   }, [terminal, repos, commandHistory])
+
+  // A question typed on the landing runs once, as soon as the terminal is ready.
+  const bootedRef = useRef(null)
+  useEffect(() => {
+    if (!bootQuery || bootedRef.current === bootQuery) return undefined
+    const id = setTimeout(() => {
+      bootedRef.current = bootQuery
+      window.dispatchEvent(new CustomEvent('terminal-query', { detail: bootQuery.text }))
+    }, 0)
+    return () => clearTimeout(id)
+  }, [bootQuery])
 
   // Handle command execution logic
   const executeCommand = async (commandStr) => {
@@ -142,12 +162,9 @@ export default function TerminalWindow({ terminal, repos }) {
 
     // 5. Skills command
     if (cmd === 'skills') {
-      const skillsText = `Technical Skills:
-- Languages: ${portfolioData.skills.languages.join(', ')}
-- Frameworks: ${portfolioData.skills.frameworks.join(', ')}
-- AI/ML: ${portfolioData.skills.ai.join(', ')}
-- Databases: ${portfolioData.skills.databases.join(', ')}
-- DevOps: ${portfolioData.skills.devops.join(', ')}`
+      const skillsText = `Tools I use:\n${Object.entries(portfolioData.skills)
+        .map(([group, items]) => `- ${portfolioData.skillLabels[group]}: ${items.join(', ')}`)
+        .join('\n')}`
       terminal.addHistory({
         type: 'output',
         text: skillsText
@@ -502,7 +519,7 @@ return
   }
 
   return (
-    <motion.div
+    <m.div
       className={styles.terminalWindow}
       drag
       dragHandleClassName={styles.titleBar}
@@ -577,6 +594,10 @@ return
             title="Minimize"
           />
           <span className={styles.terminalTitle}>Portfolio Copilot Terminal</span>
+          <span className={styles.modeTabs} role="tablist" aria-label="Chat or voice">
+            <button type="button" role="tab" aria-selected={mode === 'chat'} className={styles.modeTab} onClick={() => setMode('chat')}>Chat</button>
+            <button type="button" role="tab" aria-selected={mode === 'voice'} className={styles.modeTab} onClick={() => setMode('voice')}>Voice</button>
+          </span>
           <button 
             className={`${styles.panelToggleBtn} clickable`}
             onClick={() => setIsPanelOpen(prev => !prev)}
@@ -588,6 +609,7 @@ return
       </div>
 
       <div className={styles.windowContent}>
+        {mode === 'voice' ? <VoicePanel /> : (<>
         {/* Terminal Screen Console */}
         <div className={styles.terminalScreen} onClick={() => inputRef.current?.focus()}>
           <div className={styles.welcomeBanner}>
@@ -658,10 +680,11 @@ return
           <CopilotPanel 
             isTyping={isTyping} 
             lastIntent={lastIntent} 
-            onSuggestionClick={handleSuggestionClick} 
+            onSuggestionClick={handleSuggestionClick}
           />
         )}
+        </>)}
       </div>
-    </motion.div>
+    </m.div>
   )
 }

@@ -56,23 +56,11 @@ export async function queryCopilot(
   cachedRepos = [],
   onChunk
 ) {
-  const apiKey = import.meta.env.VITE_OPENROUTER_API_KEY
+  // The OpenRouter key lives on the server (api/chat.js); the browser never sees it.
   const username = import.meta.env.VITE_GITHUB_USERNAME || 'Vaibhav20k'
 
-  if (!apiKey) {
-    const errMsg =
-      'Error: API key not configured. Please add VITE_OPENROUTER_API_KEY to your .env file.'
-
-    onChunk(errMsg)
-
-    return {
-      intent: 'ERROR',
-      text: errMsg
-    }
-  }
-
   // 1. Classify user intent
-  const intent = await classifyIntent(query, apiKey)
+  const intent = await classifyIntent(query)
   console.log("Intent:", intent)
 
 
@@ -104,32 +92,9 @@ ${portfolioData.about.paragraph}
 
 Skills
 
-Languages:
-${portfolioData.skills.languages.join(', ')}
-
-Backend:
-${portfolioData.skills.backend.join(', ')}
-
-Machine Learning:
-${portfolioData.skills.machineLearning.join(', ')}
-
-Deep Learning:
-${portfolioData.skills.deepLearning.join(', ')}
-
-AI:
-${portfolioData.skills.ai.join(', ')}
-
-Data Science:
-${portfolioData.skills.dataScience.join(', ')}
-
-Data Engineering:
-${portfolioData.skills.dataEngineering.join(', ')}
-
-Databases:
-${portfolioData.skills.databases.join(', ')}
-
-DevOps:
-${portfolioData.skills.devops.join(', ')}
+${Object.entries(portfolioData.skills)
+  .map(([group, items]) => `${portfolioData.skillLabels[group]}:\n${items.join(', ')}`)
+  .join('\n\n')}
 
 Achievements
 ${portfolioData.achievements
@@ -349,14 +314,8 @@ ${readme || 'README not available.'}
   try {
     const response = await fetch(AI_CONFIG.baseUrl, {
       method: 'POST',
-      headers: AI_CONFIG.getHeaders(apiKey),
-      body: JSON.stringify({
-        model: AI_CONFIG.model,
-        messages: formattedMessages,
-        temperature: 0.5,
-        max_tokens: 1200,
-        stream: true
-      })
+      headers: AI_CONFIG.headers,
+      body: JSON.stringify({ kind: 'chat', messages: formattedMessages })
     })
 
     console.log(
@@ -364,15 +323,17 @@ ${readme || 'README not available.'}
     )
 
     if (!response.ok) {
-      if (response.status === 401) {
-        throw new Error(
-          'Unauthorized. Check your OpenRouter API key.'
-        )
+      let detail = ''
+      try { detail = (await response.json()).error || '' } catch { /* not JSON */ }
+
+      if (response.status === 503) {
+        throw new Error('The AI terminal is not configured on the server yet (OPENROUTER_API_KEY).')
+      }
+      if (response.status === 429) {
+        throw new Error(detail || 'Too many questions. Please try again in a few minutes.')
       }
 
-      throw new Error(
-        `OpenRouter returned HTTP ${response.status}`
-      )
+      throw new Error(detail || `AI service returned HTTP ${response.status}`)
     }
 
     const reader = response.body.getReader()

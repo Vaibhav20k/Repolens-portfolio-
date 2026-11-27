@@ -4,37 +4,60 @@
 
 export const portfolioData = {
   name: "Vaibhav",
-  title: "B.Tech CS Undergraduate | AI Engineer | Full Stack Developer",
+  fullName: "Vaibhav Kandpal",
+  handle: "Vaibhav20k",
+  siteUrl: "https://vaibhavos.indevs.in",
+  title: "B.Tech CS Undergraduate | Machine Learning Engineer | AI Engineer",
+  roles: ["Machine Learning Engineer", "AI Engineer", "Full-Stack AI Builder"],
+  summary: "Vaibhav Kandpal is a machine learning engineer and B.Tech Computer Science undergraduate from New Delhi, India (ADGIPS, 2024–2028). He takes models from data to production across classical ML, deep learning and computer vision, graph neural networks and LLM agents, plus the MLOps around them. He is an AI Engineering Intern at Magppie and Sunrooof, built real-time fraud detection at 0.982 AUC-ROC with sub-50 ms p95 inference, and won first place at the Paytm Agent{A}thon and the Elastic × Google Cloud Hacknight.",
+  heroLine: "B.Tech CSE at ADGIPS Delhi. AI Engineering Intern at Magppie and Sunrooof. 1st place at Paytm Agent{A}thon and Elastic × Google Cloud Hacknight, top 5 in India at NASA Space Apps.",
+  education: [
+    {
+      degree: "B.Tech, Computer Science & Engineering",
+      school: "Dr. Akhilesh Das Gupta Institute of Professional Studies (ADGIPS), Delhi",
+      short: "ADGIPS Delhi",
+      years: "2024 — 2028"
+    },
+    {
+      degree: "Professional Certificate in Data Science and AI (6-month program, remote)",
+      school: "IIT Roorkee",
+      short: "IIT Roorkee",
+      years: "Feb 2026 — Sep 2026"
+    }
+  ],
   institute: "Dr. Akhilesh Das Gupta Institute of Professional Studies, Delhi",
   batch: "2024–2028",
   github: "https://github.com/Vaibhav20k",
   tagline: "Building intelligent systems at the intersection of AI & Full Stack",
 
   about: {
-    heading: "A passionate engineer building intelligent systems with a strong focus on AI integration and full-stack software craftsmanship.",
-    paragraph: "I am a B.Tech Computer Science student at ADGIPS, Delhi, specialized in bridging the gap between advanced machine learning models and fluid full-stack user experiences. Driven by developer experience and software craftsmanship, I focus on building responsive, data-intensive web apps, automated data ingestion pipelines, and retrieval-augmented generation (RAG) systems."
+    heading: "I build ML that ships, not ML that demos.",
+    paragraph: "B.Tech CSE at ADGIPS, Delhi. I train the model, then build everything around it: fraud detection, voice agents, RAG over messy data. Right now I'm an AI Engineering Intern at Magppie and Sunrooof. I treat hackathons as a side quest, and I've won a few. Stack: PyTorch, FastAPI, XGBoost, plus whatever the problem needs."
   },
 
+  // Four short groups ("Tools I use"). The first group is longer on purpose: the ML tools are the focus.
   skills: {
-  languages: ["Python","SQL","C++","JavaScript","TypeScript"],
-  machineLearning: ["Scikit-Learn","XGBoost","TensorFlow","PyTorch","CatBoost","LightGBM","Feature Engineering","Model Evaluation","Hyperparameter Tuning"],
-  deepLearning: ["Neural Networks","CNNs","RNNs","LSTMs","Transformers","Transfer Learning","Computer Vision","NLP"],
-  ai: ["LLMs","LangChain","RAG","Embeddings","Vector Databases","Prompt Engineering","Agentic AI","OpenRouter API","Ollama","ChromaDB","FAISS"],
-  dataScience: ["Pandas","NumPy","SciPy","Matplotlib","Plotly","Seaborn","Jupyter Notebook","Statistical Analysis","Data Visualization","Exploratory Data Analysis"],
-  dataEngineering: ["Apache Kafka","ETL Pipelines","Data Preprocessing","Data Cleaning","Feature Pipelines","Redis"],
-  backend: ["FastAPI","Flask","Node.js","REST APIs"],
-  databases: ["PostgreSQL","MongoDB","SQLite","ChromaDB"],
-  devops: ["Docker","Git","GitHub Actions","Linux","Vercel"]
-},
+    dataScienceML: ["Python","Pandas","NumPy","scikit-learn","PyTorch","TensorFlow","PySpark","Jupyter","XGBoost","Transformers","Graph Neural Networks","Feature engineering","Model evaluation","Anomaly detection"],
+    aiEngineering: ["Hugging Face","Anthropic and OpenAI APIs","FastAPI","OpenCV"],
+    systemsWeb: ["C++","C","TypeScript","React","Next.js","Node.js"],
+    dataInfra: ["PostgreSQL","MySQL","MongoDB","Redis","Docker","AWS","Linux","Git"]
+  },
+  skillLabels: {
+    dataScienceML: "Data science and ML",
+    aiEngineering: "AI engineering",
+    systemsWeb: "Systems and web",
+    dataInfra: "Data and infrastructure"
+  },
 
   projects: [
     {
       id: "DualSentry",
       name: "DualSentry",
-      image: "/DualSentry.png",
+      image: "/projects/DualSentry.webp",
+      thumb: "/projects/DualSentry-sm.webp",
       type: "Real-Time Financial Anomaly Detection",
       overview: "An enterprise-grade financial transaction anomaly detection platform leveraging event-driven streaming, behavioral feature pipelines, and low-latency ML inference.",
-      description: "DualSentry is a production-oriented financial transaction fraud detection system with leakage-free stateful behavioral features, XGBoost inference, model lifecycle management, and real-time decisioning. The system leverages an event-driven architecture using Kafka, Redis caching, and FastAPI to score transaction streams in sub-milliseconds.",
+      description: "DualSentry is a production-oriented financial transaction fraud detection system with leakage-free stateful behavioral features, XGBoost inference, model lifecycle management, and real-time decisioning. The system leverages an event-driven architecture using Kafka, Redis caching, and FastAPI to score transaction streams with sub-50 ms p95 inference.",
       problemSolves: "Identifies sophisticated financial fraud and payment anomalies in real-time while minimizing false positives using hybrid rule and ML risk scoring.",
       architecture: "Distributed event-driven pipeline: Kafka message broker -> stateful behavioral feature engine -> XGBoost inference -> Redis cache -> PostgreSQL audit log -> FastAPI REST APIs & Prometheus monitoring.",
       techStack: {
@@ -47,16 +70,17 @@ export const portfolioData = {
       tech: ["Python", "Go", "FastAPI", "XGBoost", "PostgreSQL", "Redis", "Apache Kafka", "Docker"],
       github: "https://github.com/Vaibhav20k/DualSentry-model.git",
       highlights: [
-        "Architected distributed event-driven backend using Apache Kafka to decouple transaction ingestion, inference, and alerts.",
-        "Engineered stateful behavioral feature pipelines using spending deviation, velocity, device fingerprints, and IP intelligence.",
-        "Hybrid ML-based fraud detection with configurable risk thresholds and rule-based validation minimizing false positives.",
-        "Normalized PostgreSQL database with optimized indexing and Redis caching for sub-millisecond inference."
+        "Trained an XGBoost classifier on the IBM AML transactions dataset with 20+ leakage-free behavioral features, reaching 0.982 AUC-ROC and 0.899 F1 (91.4% precision, 88.6% recall) against a 0.764 F1 Isolation Forest baseline, with sub-50 ms p95 inference for real-time allow, review and block decisions.",
+        "Built the MLOps layer: versioned model registry with zero-downtime hot-swapping, drift monitoring and an automated retraining pipeline, streaming events from gRPC through Kafka to PostgreSQL.",
+        "Architected the event-driven backend on Apache Kafka to decouple transaction ingestion, inference, and alerts.",
+        "Hybrid ML-based fraud detection with configurable risk thresholds and rule-based validation minimizing false positives."
       ]
     },
     {
       id: "jarvis",
       name: "JARVIS",
-      image: "/Jarvis.png",
+      image: "/projects/Jarvis.webp",
+      thumb: "/projects/Jarvis-sm.webp",
       type: "Cross-Platform Multimodal AI Assistant",
       overview: "A cross-platform multimodal AI assistant providing real-time voice interaction, desktop automation, visual understanding, and persistent contextual memory.",
       description: "JARVIS is an intelligent desktop assistant integrating large language models, speech recognition, computer vision, web intelligence, and system telemetry across Windows, macOS, and Linux to execute natural language workflows and monitor hardware vitals through an adaptive HUD interface.",
@@ -81,7 +105,8 @@ export const portfolioData = {
     {
       id: "orbitair",
       name: "OrbitAir",
-      image: "/Orbitair.png",
+      image: "/projects/Orbitair.webp",
+      thumb: "/projects/Orbitair-sm.webp",
       type: "Aviation Telemetry & Spatial Intelligence",
       overview: "An automated real-time aviation telemetry tracker analyzing flight routes, mapping density grids, and predicting airspace occupancy patterns.",
       description: "OrbitAir is an automated spatial telemetry platform developed for analyzing flight routes and density grids. The system schedules data ingestion scripts to pull transponder feeds, parses high-frequency JSON packets into an optimized PostgreSQL spatial database, and streams live route projections to a responsive React Mapbox dashboard.",
@@ -98,7 +123,7 @@ export const portfolioData = {
       github: "https://github.com/Vaibhav20k/OrbitAir",
       live: "https://orbitair-telemetry.vercel.app",
       highlights: [
-        "NASA Space Apps Challenge Top 5 Finish (ranked among hundreds of competitive teams globally).",
+        "NASA Space Apps Challenge 2025: Top 5 in India (823 teams).",
         "Python telemetry parser handling high-frequency JSON packets without dropping frames.",
         "Optimized PostgreSQL spatial indexing filters to query thousands of active flights under 50ms.",
         "Interactive Mapbox flight trail renderer computing live route projections on user interaction."
@@ -107,7 +132,8 @@ export const portfolioData = {
     {
       id: "leomeo",
       name: "Leo-Meo",
-      image: "/leomeo.png",
+      image: "/projects/leomeo.webp",
+      thumb: "/projects/leomeo-sm.webp",
       type: "AI & Satellite Data Intelligence",
       overview: "An automated satellite data scraping, processing, and RAG intelligence platform designed to ingest earth observation datasets and extract context-aware insights.",
       description: "Leo-Meo automates the ingestion, normalization, and machine-learning analysis of large-scale satellite telemetry feeds (e.g., NASA data). It bridges raw geospatial data streams with context-aware Retrieval-Augmented Generation (RAG), allowing researchers to query spatial patterns and environmental observations in natural language.",
@@ -132,7 +158,8 @@ export const portfolioData = {
     {
       id: "communityos",
       name: "CommunityOS",
-      image: "/Communeos.png",
+      image: "/projects/Communeos.webp",
+      thumb: "/projects/Communeos-sm.webp",
       type: "Adaptive Multi-Agent Community Platform",
       overview: "An AI-powered community operations platform deploying specialized agent swarms to personalize member onboarding, match mentors, and deliver real-time operational intelligence.",
       description: "CommunityOS transforms static community servers into adaptive, intelligent environments. By observing member interactions, code queries, and engagement signals, specialized AI agents dynamically tailor welcome roadmaps, match mentors using semantic embeddings, and alert community leaders to churn risks.",
@@ -157,7 +184,8 @@ export const portfolioData = {
     {
       id: "behaviour-iq",
       name: "BehaviourIQ",
-      image: "/BehaviouralIQ.png",
+      image: "/projects/BehaviouralIQ.webp",
+      thumb: "/projects/BehaviouralIQ-sm.webp",
       type: "Local-First Graph AI Behavioral Intelligence",
       overview: "A local-first behavioral intelligence platform that constructs temporal behavior graphs from system audit logs and uses Graph Neural Networks and AI agents for explainable anomaly detection.",
       description: "BehaviourIQ is a local-first security platform that transforms Linux auth logs, macOS syslogs, Docker event streams, and CloudTrail into universal Entity-Event-Context-Time temporal behavior graphs. It runs Graph Neural Networks (PyTorch Geometric) and local LangGraph investigation agents to identify multi-hop lateral movement and behavioral drift without leaking sensitive logs to cloud vendors.",
@@ -182,7 +210,8 @@ export const portfolioData = {
     {
       id: "race",
       name: "RACE",
-      image: "/RACE.png",
+      image: "/projects/RACE.webp",
+      thumb: "/projects/RACE-sm.webp",
       type: "Autonomous Closed-Loop Revenue Recovery Engine",
       overview: "An intelligent, closed-loop revenue recovery decision engine that predicts payment failure recoverability, selects optimal intervention strategies via Expected Recovery Value, and enforces financial safety gates.",
       description: "RACE (Revenue Adaptive Control Engine) is an autonomous revenue recovery engine that detects failed payment transactions, diagnoses root causes from failure telemetry, evaluates competing interventions using Expected Recovery Value (ERV) models, enforces deterministic financial safety constraints, and verifies real payment settlement.",
@@ -207,7 +236,8 @@ export const portfolioData = {
     {
       id: "rcai",
       name: "RCAI",
-      image: "/RCAI.png",
+      image: "/projects/RCAI.webp",
+      thumb: "/projects/RCAI-sm.webp",
       type: "Evidence-Driven Autonomous Root Cause Analysis",
       overview: "An autonomous AI system that investigates software incidents by evaluating competing hypotheses, gathering diagnostic evidence with cryptographic provenance, and executing bounded remediations.",
       description: "RCAI (Root Cause Analysis Intelligence) automates production incident investigation and SRE triage. It actively generates competing failure hypotheses from metric anomalies, executes targeted diagnostic tools to collect evidence, cryptographically signs evidence provenance, gates remediations with deterministic policies, and independently verifies live system recovery.",
@@ -218,27 +248,61 @@ export const portfolioData = {
         frameworks: ["FastAPI", "Next.js / React", "Pydantic", "Uvicorn"],
         mlAi: ["Hypothesis Evaluation Engines", "Bayesian Confidence Scoring", "LLM Reasoning"],
         databases: ["PostgreSQL", "SQLite", "Redis"],
-        tools: ["Docker", "Pytest (97/97 Passing Tests)", "Render", "Vercel", "Prometheus"]
+        tools: ["Docker", "Pytest (160 passing tests)", "OpenTelemetry", "Render", "Vercel", "Prometheus"]
       },
       tech: ["Python", "FastAPI", "Bayesian Inference", "Docker", "Next.js", "PostgreSQL", "Pytest"],
       github: "https://github.com/Vaibhav20k/RCAI",
       highlights: [
-        "Comprehensive frozen v2.0.0 release validated with 97/97 passing test suite.",
-        "Evidence-driven hypothesis evaluation ranking root causes by Bayesian confidence.",
-        "Cryptographic provenance ledger ensuring immutability of diagnostic evidence.",
-        "Deterministic policy gate executing bounded remediation with automated live outcome verification."
+        "LLM agent that diagnoses microservice incidents by testing competing hypotheses and choosing diagnostic tools by expected information gain.",
+        "Benchmarked LLM backends on a 47-scenario evaluation suite: the GPT-4o backend diagnosed 86.7% of core scenarios against 40.0% for a static-rules baseline.",
+        "Every piece of evidence is tagged with SHA-256 provenance, so each diagnosis can be audited.",
+        "5-tier tool-calling safety policy gating bounded remediation, validated by 160 passing tests."
+      ]
+    },
+    {
+      id: "roomform",
+      name: "Roomform",
+      // no cover image or public repository yet: both are optional everywhere they are used
+      type: "Cross-Platform 3D Room Intelligence",
+      overview: "A cross-platform room capture and 3D reconstruction app using Apple's RoomPlan and Google's ARCore, with native scanning, dimensioned floorplans and editable 3D models.",
+      description: "Roomform captures rooms with native scanning on iOS and Android and turns the result into dimensioned floorplans and editable 3D models. Python post-processing pipelines handle LiDAR depth maps, wall detection, electrical fixture placement and ceiling geometry reconstruction, and rooms are stored behind authenticated REST APIs with revision conflict protection.",
+      problemSolves: "Turns a phone scan of a room into structured, editable geometry and floorplans without manual measuring or redrawing.",
+      architecture: "Native scanning (Swift with ARKit/RoomPlan, ARCore) -> Python geometry post-processing -> authenticated REST API with SQLite persistence -> React and TypeScript editor, with exports in JSON, GLB, SVG and USDZ.",
+      techStack: {
+        languages: ["Swift", "Python", "TypeScript"],
+        frameworks: ["ARKit / RoomPlan", "ARCore", "React"],
+        mlAi: ["LiDAR depth-map processing", "Wall and fixture detection", "Ceiling geometry reconstruction"],
+        databases: ["SQLite"],
+        tools: ["Automated unit, integration and end-to-end tests"]
+      },
+      tech: ["Swift", "ARKit/RoomPlan", "ARCore", "Python", "TypeScript", "React", "SQLite"],
+      highlights: [
+        "Built a cross-platform room capture and 3D reconstruction app using Apple's RoomPlan and Google's ARCore.",
+        "Python post-processing pipelines for LiDAR depth maps, wall detection, electrical fixture placement and ceiling geometry reconstruction; exports in JSON, GLB, SVG and USDZ.",
+        "Persistent room storage, authenticated REST APIs and revision conflict protection.",
+        "Automated unit, integration and end-to-end tests for geometry processing, API security and cross-platform workflows."
       ]
     }
   ],
 
   experience: [
     {
-      role: "SWD intern",
+      role: "AI Engineering Intern",
+      org: "Magppie and Sunrooof",
+      orgLinks: [
+        { label: "Magppie", url: "https://magppie.com/" },
+        { label: "Sunrooof", url: "https://sunrooof.com/" }
+      ],
+      duration: "Sep 2026 — Present",
+      description: "Developing Python data pipelines and machine learning models (data cleaning, feature engineering, training and evaluation) on business and customer data, serving predictive and classification models to internal teams through REST APIs. Built a live analytics platform (React, Node.js, Express, Zoho CRM API) with 9 dashboards tracking orders from lead to installation, used by 6 teams in daily stand-ups. Designed a shared bulk-read cache for the CRM data layer: 10 concurrent cold users trigger 1 bulk job (26,500+ records in 5 s), with warm responses under 150 ms."
+    },
+    {
+      role: "AI/ML Engineer Intern",
       org: "Cimplifie",
-      duration: "Jun 2026 — July 2026",
-      description: "Shipped 4 client-facing React dashboards consuming internal REST APIs, reducing average client reporting turnaround from 3 days to same-day by replacing manual Excel exports with live data views."
-              
-    },         
+      orgLinks: [{ label: "Cimplifie", url: "https://cimplifie.com/" }],
+      duration: "Jun 2026 — Jul 2026",
+      description: "As an AI/ML engineer intern, delivered 4 client-facing dashboards on internal REST APIs that replaced manual Excel exports with live data views, cutting client reporting turnaround from 3 days to same-day. Set up GitHub Actions CI/CD (lint, test and preview deploy on every pull request), cutting QA review time by 50%, and wrote Python browser-automation tests that caught 11 regressions before production."
+    },
     {
       role: "Lead Software Architect",
       org: "SpaceOPS Hackathon Group",
@@ -255,10 +319,53 @@ export const portfolioData = {
   ],
 
   achievements: [
-    "PAYTM AGENT{A}THON WINNER - Grabbed FIRST place in paytm office build CommunityOS - Adaptive AI Community Platform",
-    "NASA Space Apps Challenge - Finished in Top 5 (out of hundreds of teams globally) for aerospace tracking.",
-    "Smart India Hackathon 2025 - Selected Participant represented ADGIPS, Delhi.",
+    "Paytm Agent{A}thon Winner - First place at the GenAI Hackathon (Paytm Agent{A}thon), 2026, as part of the team behind CommunityOS, an AI-native community OS on a multi-agent FastAPI backend.",
+    "Elastic × Google Cloud Hacknight Winner - Part of the winning team in Delhi, 2026, behind Vayu Watch, a real-time Delhi air-quality and public-health platform with Gemini-generated alerts and a live history searchable in Elasticsearch.",
+    "NASA Space Apps Challenge, Top 5 in India - Finished top 5 in India out of 823 teams in 2025 with OrbitAir.",
+    "Smart India Hackathon 2025 - Selected to represent ADGIPS, Delhi.",
+    "Deloitte Australia Data Analytics Job Simulation - Forage certified (Jul 2025).",
   ],
+
+  faq: [
+    {
+      q: "Who is Vaibhav Kandpal?",
+      a: "Vaibhav Kandpal is a machine learning engineer from New Delhi, India. He studies B.Tech Computer Science at ADGIPS (2024–2028), is an AI Engineering Intern at Magppie and Sunrooof, and builds real-time machine learning, MLOps, RAG and multi-agent AI systems."
+    },
+    {
+      q: "What has Vaibhav Kandpal won?",
+      a: "As part of winning teams, he took first place at the Paytm Agent{A}thon (CommunityOS) and won the Elastic × Google Cloud Hacknight in Delhi (Vayu Watch). He finished in the top 5 in India, out of 823 teams, at the NASA Space Apps Challenge 2025 with OrbitAir, and was selected for Smart India Hackathon 2025."
+    },
+    {
+      q: "What are Vaibhav Kandpal's main skills?",
+      a: "Data science and ML with Python, Pandas, NumPy, scikit-learn, PyTorch, TensorFlow, PySpark and XGBoost; AI engineering with Hugging Face, the Anthropic and OpenAI APIs, FastAPI and OpenCV; systems and web with C++, C, TypeScript, React, Next.js and Node.js; and data infrastructure with PostgreSQL, MySQL, MongoDB, Redis, Docker, AWS, Linux and Git."
+    },
+    {
+      q: "Where has Vaibhav Kandpal worked?",
+      a: "He is an AI Engineering Intern at Magppie and Sunrooof (since September 2026), building machine learning models and a live analytics platform used by six teams. Before that he was an AI/ML engineer intern at Cimplifie (June–July 2026), where he delivered four client-facing dashboards that cut reporting turnaround from three days to same-day."
+    },
+    {
+      q: "How can I contact Vaibhav Kandpal?",
+      a: "Email vkpal2006@gmail.com, or reach him on LinkedIn (linkedin.com/in/vaibhav-kandpal) or GitHub (github.com/Vaibhav20k)."
+    }
+  ],
+
+  // Numbers for the "Profile analysis" card in About. Hackathon wins and project count are computed from the arrays above.
+  profile: {
+    note: "Open to: AI / ML roles",
+    // the three numbers on the back of the profile card (short forms of the face-analysis lines)
+    cardStats: [
+      { label: "Canthal tilt", value: "+4.2°" },
+      { label: "Jaw mog ratio", value: "9.1/10" },
+      { label: "Sigma score", value: "TOP 3%" }
+    ],
+    chips: ["PyTorch", "FastAPI", "XGBoost"],
+    stats: [
+      { id: "auc", label: "Fraud model AUC-ROC", value: "0.982" },
+      { id: "p95", label: "p95 inference", value: "< 50 ms" },
+      { id: "nasa", label: "NASA Space Apps", value: "Top 5 in India" },
+      { id: "tests", label: "RCAI tests", value: "160 passing" }
+    ]
+  },
 
   contact: {
     email: "vkpal2006@gmail.com",

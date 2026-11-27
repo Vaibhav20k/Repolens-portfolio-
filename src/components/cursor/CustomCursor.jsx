@@ -1,108 +1,56 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import styles from './CustomCursor.module.css'
 
-export default function CustomCursor({ mousePos }) {
-  const [hoverType, setHoverType] = useState(null)
-  const [renderedPos, setRenderedPos] = useState(null)
-  const [isClicked, setIsClicked] = useState(false)
-  const [isTouch, setIsTouch] = useState(false)
+/**
+ * Trailing orange ring. Runs entirely on refs + one rAF loop, so moving the
+ * mouse never re-renders React (the old version re-rendered the whole app
+ * on every mousemove). Disabled on touch devices and for reduced motion.
+ */
+export default function CustomCursor() {
+  const ref = useRef(null)
 
-  // Detect touch capability to disable custom cursor on mobile/tablet devices
   useEffect(() => {
-    const checkTouch = () => {
-      setIsTouch(
-        window.matchMedia('(pointer: coarse)').matches ||
-        'ontouchstart' in window ||
-        navigator.maxTouchPoints > 0
-      )
+    const el = ref.current
+    const fine = window.matchMedia('(pointer: fine)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!el || !fine || reduce) return
+
+    const target = { x: -100, y: -100 }
+    const pos = { x: -100, y: -100 }
+    let raf = 0
+    let idle = true
+
+    const tick = () => {
+      pos.x += (target.x - pos.x) * 0.2
+      pos.y += (target.y - pos.y) * 0.2
+      el.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`
+      if (Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.3) raf = requestAnimationFrame(tick)
+      else idle = true
     }
-    checkTouch()
-    window.addEventListener('resize', checkTouch)
-    return () => window.removeEventListener('resize', checkTouch)
+    const onMove = (e) => {
+      target.x = e.clientX
+      target.y = e.clientY
+      el.dataset.visible = 'true'
+      const hot = e.target.closest?.('a, button, summary, [role="button"], canvas')
+      el.dataset.hot = hot ? 'true' : 'false'
+      if (idle) { idle = false; raf = requestAnimationFrame(tick) }
+    }
+    const onDown = () => (el.dataset.down = 'true')
+    const onUp = () => (el.dataset.down = 'false')
+    const onLeave = () => (el.dataset.visible = 'false')
+
+    window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointerup', onUp)
+    document.documentElement.addEventListener('pointerleave', onLeave)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', onUp)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
+    }
   }, [])
 
-  // Linear interpolation (lerp) for smooth lag follow
-  useEffect(() => {
-    if (!mousePos || isTouch) return
-
-    let animationFrameId;
-    const updateCursor = () => {
-      setRenderedPos(prev => {
-        if (!prev) return mousePos // Immediately snap to initial mouse position when first detected
-        // Lerp factor of 0.15 gives approximately 80ms smooth delay at 60fps
-        const dx = mousePos.x - prev.x
-        const dy = mousePos.y - prev.y
-        return {
-          x: prev.x + dx * 0.15,
-          y: prev.y + dy * 0.15
-        }
-      })
-      animationFrameId = requestAnimationFrame(updateCursor)
-    }
-
-    updateCursor()
-    return () => cancelAnimationFrame(animationFrameId)
-  }, [mousePos, isTouch])
-
-  useEffect(() => {
-    if (isTouch) return
-
-    // Detect if cursor is hovering over clickable elements or text
-    const handleMouseOver = (e) => {
-      const target = e.target
-      if (!target) return
-
-      const isClickable = 
-        target.tagName === 'A' || 
-        target.tagName === 'BUTTON' || 
-        target.closest('a') || 
-        target.closest('button') ||
-        target.classList.contains('clickable') ||
-        target.classList.contains('card-hover-trigger') ||
-        target.closest('.clickable')
-
-      if (isClickable) {
-        setHoverType('clickable')
-        return
-      }
-
-      // Check if target is a text node container or explicitly marked for blending
-      const textTags = ['P', 'SPAN', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'LI', 'CODE']
-      const isText = textTags.includes(target.tagName) || target.closest('.text-blend')
-
-      if (isText) {
-        setHoverType('text')
-      } else {
-        setHoverType(null)
-      }
-    }
-
-    const handleMouseDown = () => setIsClicked(true)
-    const handleMouseUp = () => setIsClicked(false)
-
-    window.addEventListener('mouseover', handleMouseOver)
-    window.addEventListener('mousedown', handleMouseDown)
-    window.addEventListener('mouseup', handleMouseUp)
-
-    return () => {
-      window.removeEventListener('mouseover', handleMouseOver)
-      window.removeEventListener('mousedown', handleMouseDown)
-      window.removeEventListener('mouseup', handleMouseUp)
-    }
-  }, [isTouch])
-
-  if (isTouch || !mousePos || !renderedPos) return null
-
-  return (
-    <div 
-      className={styles.cursorContainer}
-      style={{
-        transform: `translate3d(${renderedPos.x}px, ${renderedPos.y}px, 0)`
-      }}
-    >
-      <div 
-        className={`${styles.cursor} ${hoverType ? styles[hoverType] : ''} ${isClicked ? styles.clicked : ''}`}
-      />
-    </div>
-  )
+  return <div ref={ref} className={styles.ring} aria-hidden="true" />
 }

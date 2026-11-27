@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import styles from './ProjectDetailsModal.module.css'
+import ProjectCover from './ProjectCover'
+import { projectCovers } from '../../data/projectCovers'
 
 /**
  * ProjectDetailsModal
@@ -29,7 +31,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose, onKnowMo
       {isOpen && (
         <div className={styles.overlayRoot}>
           {/* Frosted Atmospheric Backdrop */}
-          <motion.div
+          <m.div
             className={styles.backdrop}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -39,7 +41,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose, onKnowMo
           />
 
           {/* Physical Emerging Card Layer */}
-          <motion.div
+          <m.div
             className={styles.cardContainer}
             initial={{ opacity: 0, scale: 0.88, y: 35 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -190,6 +192,8 @@ export default function ProjectDetailsModal({ project, isOpen, onClose, onKnowMo
                       alt={project.name}
                       className={styles.mediaImage}
                     />
+                  ) : projectCovers[project.id] ? (
+                    <ProjectCover project={project} />
                   ) : (
                     <div className={styles.mediaFallback}>
                       <span className={styles.fallbackLetter}>
@@ -217,7 +221,7 @@ export default function ProjectDetailsModal({ project, isOpen, onClose, onKnowMo
                 )}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

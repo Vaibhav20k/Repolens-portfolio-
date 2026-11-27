@@ -1,0 +1,17 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-terminal);
+}
+.frame { fill: #0d0b0a; stroke: rgba(245, 240, 232, 0.12); stroke-width: 1; }
+.rule { stroke: rgba(245, 240, 232, 0.1); stroke-width: 1; }
+/* ordinary terminal window colours */
+.dotA { fill: #ff5f57; }
+.dotB { fill: #febc2e; }
+.dotC { fill: #28c840; }
+.muted { fill: var(--color-text-muted); }
+.secondary { fill: var(--color-text-secondary); }
+.primary { fill: var(--color-text-primary); }
+.accent { fill: #28c840; } /* the $ prompt */
+.big { fill: var(--cover-accent, #f5f0e8); font-weight: 500; letter-spacing: -0.04em; }

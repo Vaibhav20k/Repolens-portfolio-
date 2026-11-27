@@ -1,100 +1,71 @@
 import React from 'react'
-import { motion } from 'framer-motion'
-import ScrollHighlightText from './ScrollHighlightText'
-import HeroRobot from './HeroRobot'
+import { m } from 'framer-motion'
+import AsciiPortrait from './AsciiPortrait'
+import { portfolioData } from '../../data/portfolioData'
 import styles from './Hero.module.css'
 
-export default function Hero({ openTerminal }) {
-  // Container that staggers its children on mount
-  const containerVariants = {
-    hidden: { opacity: 1 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      }
-    }
-  }
+const ease = [0.76, 0, 0.24, 1]
+export default function Hero({ openTerminal, play = true }) {
+  const rise = (d = 0) => ({
+    initial: { y: 24, opacity: 0 },
+    animate: play ? { y: 0, opacity: 1 } : { y: 24, opacity: 0 },
+    transition: { duration: 0.8, ease, delay: play ? d : 0 },
+  })
 
-  // Children animate from below and fade in
-  const itemVariants = {
-    hidden: { y: 25, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: [0.76, 0, 0.24, 1]
-      }
-    }
-  }
+  const { fullName, roles, heroLine, achievements } = portfolioData
+  const [first, last] = fullName.split(' ')
 
-  // Cinematic title reveal
-  const titleWordVariants = {
-    hidden: { y: '100%' },
-    visible: {
-      y: 0,
-      transition: {
-        duration: 1.0,
-        ease: [0.76, 0, 0.24, 1]
-      }
-    }
+  const scrollToWork = (e) => {
+    e.preventDefault()
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <section className={styles.heroSection}>
-      <motion.div
-        className={styles.titleContainer}
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div className={styles.label} variants={itemVariants}>
-          PORTFOLIO
-        </motion.div>
+    <section id="hero" className={styles.hero} aria-labelledby="hero-title">
+      <div className={`container ${styles.grid}`}>
+        <div className={styles.copy}>
+          <m.p className={styles.hello} {...rise(0.05)}>Hello! I'm</m.p>
 
-        {/* Cinematic Name Reveal Layout */}
-        <h1 className={styles.mainTitle}>
-          <div className={styles.maskContainer}>
-            <motion.span
-              className={styles.wordBlock}
-              variants={titleWordVariants}
-            >
-              VAIBHAV
-            </motion.span>
-          </div>
-          <div className={styles.maskContainer}>
-            <motion.span
-              className={`${styles.wordBlock} ${styles.accentWord}`}
-              variants={titleWordVariants}
-            >
-              DEV
-            </motion.span>
-          </div>
-        </h1>
+          <h1 id="hero-title" className={styles.name}>
+            <span className={styles.mask}><m.span {...rise(0.12)} className={styles.line}>{first}</m.span></span>
+            <span className={styles.mask}><m.span {...rise(0.2)} className={styles.line}>{last}</m.span></span>
+          </h1>
 
-        <motion.p className={styles.tagline} variants={itemVariants}>
-          <ScrollHighlightText
-            text="Building intelligent systems at the intersection of AI & Full Stack."
-            enableProximity={false}
-          />
-        </motion.p>
+          <m.ul className={styles.roles} {...rise(0.3)} aria-label="Roles">
+            {roles.map((r, i) => (
+              <li key={r} className={i === 0 ? styles.roleAccent : undefined}>{r}</li>
+            ))}
+          </m.ul>
 
-        {/* Green Blinking Monospace terminal trigger */}
-        <motion.div
-          className={styles.terminalTrigger}
-          onClick={openTerminal}
-          variants={itemVariants}
+          <m.p className={styles.line2} {...rise(0.38)}>{heroLine}</m.p>
+
+          <m.div className={styles.ctas} {...rise(0.46)}>
+            <a href="#work" onClick={scrollToWork} className="btn btn-primary">See my work</a>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Résumé</a>
+            <button type="button" onClick={openTerminal} className="btn btn-term">&gt;_ ask me anything</button>
+          </m.div>
+        </div>
+
+        <m.div
+          className={styles.portrait}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: play ? 1 : 0 }}
+          transition={{ duration: 0.6, delay: play ? 0.15 : 0 }}
         >
-          <span className={styles.promptSign}>&gt;_</span>
-          <span className={styles.promptText}>ask me anything</span>
-          <span className={styles.blinker}></span>
-        </motion.div>
-      </motion.div>
+          <AsciiPortrait play={play} />
+        </m.div>
+      </div>
 
-      {/* Interactive 3D Spline Robot */}
-      <HeroRobot />
+      {/* achievements tape */}
+      <div className={styles.tape} aria-label="Highlights">
+        <div className={styles.tapeTrack}>
+          {[...achievements, ...achievements].map((a, i) => (
+            <span key={i} aria-hidden={i >= achievements.length || undefined}>
+              <i />{a.split(' - ')[0]}
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

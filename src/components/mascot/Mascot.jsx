@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import styles from './Mascot.module.css'
 
 export default function Mascot({ resetExperience, isLoaderState = false }) {
@@ -65,12 +65,13 @@ export default function Mascot({ resetExperience, isLoaderState = false }) {
   }, [])
 
   return (
-    <motion.div 
-      layoutId="mascot-avatar"
+    <m.div 
       className={`${isLoaderState ? styles.loaderMascot : styles.mascotContainer} clickable`} 
       ref={mascotRef}
       onClick={isLoaderState ? undefined : resetExperience}
-      title={isLoaderState ? undefined : "Click to reboot experience"}
+      title={isLoaderState ? undefined : "Back to the start screen"}
+      role={isLoaderState ? undefined : "button"}
+      aria-label={isLoaderState ? undefined : "Back to the start screen"}
       animate={{
         scale: isLoaderState ? 1 : proximityScale
       }}
@@ -139,6 +140,6 @@ export default function Mascot({ resetExperience, isLoaderState = false }) {
           <div className={styles.pawRight}></div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }

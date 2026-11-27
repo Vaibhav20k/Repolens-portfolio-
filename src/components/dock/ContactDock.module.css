@@ -1,0 +1,45 @@
+.dock {
+  position: fixed;
+  right: 14px;
+  bottom: 112px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: rgba(24, 22, 20, 0.88);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s var(--ease), border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn:hover,
+.btn:focus-visible { transform: translateY(-2px); border-color: var(--color-accent); color: var(--color-accent); }
+.btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.ai { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
+.ai:hover, .ai:focus-visible { background: var(--color-accent-hover); color: var(--color-bg); }
+.dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  border: 2px solid var(--color-bg);
+}
+@media (max-width: 720px) {
+  .dock { bottom: 70px; right: 10px; }
+  .btn { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
