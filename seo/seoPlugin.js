@@ -116,6 +116,93 @@ function jsonLd() {
   }
 }
 
+const slug = (p) => String(p.id).toLowerCase()
+const projectUrl = (p) => `${SITE}/projects/${slug(p)}/`
+const clip = (t = '', n = 155) => (t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t)
+const STACK_LABELS = { languages: 'Languages', frameworks: 'Frameworks', mlAi: 'ML / AI', databases: 'Data stores', devops: 'DevOps', tools: 'Tools' }
+
+/** One standalone, crawlable page per project, so each can rank and be cited on its own. */
+function projectPage(p) {
+  const url = projectUrl(p)
+  const title = `${p.name}: ${p.type} | ${d.fullName}`
+  const desc = clip(p.overview)
+  const image = p.image ? `${SITE}${p.image}` : `${SITE}/og-image.png`
+  const code = p.github ? p.github.replace(/\.git$/, '') : ''
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareSourceCode',
+        '@id': `${url}#project`,
+        name: p.name,
+        description: p.description || p.overview,
+        url,
+        ...(code ? { codeRepository: code } : {}),
+        programmingLanguage: p.techStack?.languages || [],
+        keywords: p.tech.join(', '),
+        image,
+        author: { '@type': 'Person', '@id': `${SITE}/#person`, name: d.fullName, url: `${SITE}/` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: d.fullName, item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: p.name, item: url },
+        ],
+      },
+    ],
+  }
+  const stack = Object.entries(p.techStack || {})
+    .filter(([, l]) => l?.length)
+    .map(([k, l]) => `<li><strong>${esc(STACK_LABELS[k] || k)}:</strong> ${esc(l.join(', '))}</li>`)
+    .join('')
+  return `<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}" />
+<link rel="canonical" href="${url}" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="${esc(title)}" />
+<meta property="og:description" content="${esc(desc)}" />
+<meta property="og:url" content="${url}" />
+<meta property="og:image" content="${esc(image)}" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0b0a09;color:#f5f0e8;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+a{color:#c8f560}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:.2em 0 .1em;letter-spacing:-.03em}
+.type{color:#bdb6a8;font-family:ui-monospace,monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+h2{margin-top:2rem;font-size:1.1rem;color:#c8f560}ul{padding-left:1.2rem}
+.cta{display:inline-block;margin:.3rem .6rem .3rem 0;padding:.55rem .95rem;border:1px solid #c8f560;border-radius:999px;text-decoration:none}
+.cta.primary{background:#c8f560;color:#0b0a09;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">← ${esc(d.fullName)}</a></p>
+<p class="type">${esc(p.type)}</p>
+<h1>${esc(p.name)}</h1>
+<p>${esc(p.overview)}</p>
+<p>${[code && `<a class="cta primary" href="${esc(code)}">Source on GitHub</a>`, p.live && `<a class="cta" href="${esc(p.live)}">Live demo</a>`, `<a class="cta" href="/">Full portfolio</a>`].filter(Boolean).join('')}</p>
+${p.description ? `<h2>What it is</h2><p>${esc(p.description)}</p>` : ''}
+${p.problemSolves ? `<h2>Problem it solves</h2><p>${esc(p.problemSolves)}</p>` : ''}
+${p.architecture ? `<h2>Architecture</h2><p>${esc(p.architecture)}</p>` : ''}
+${p.highlights?.length ? `<h2>Highlights</h2><ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+${stack ? `<h2>Tech stack</h2><ul>${stack}</ul>` : ''}
+<h2>Built by</h2>
+<p><a href="/">${esc(d.fullName)}</a>, ${esc(d.roles[0])}, ${esc(d.contact.location)}. <a href="mailto:${esc(d.contact.email)}">${esc(d.contact.email)}</a></p>
+</main>
+</body>
+</html>
+`
+}
+
 /** Semantic HTML for crawlers that don't execute JavaScript. */
 function staticHtml() {
   const c = d.contact
@@ -148,7 +235,7 @@ function staticHtml() {
       <h2>Projects</h2>
       ${d.projects.map((p) => `
       <article>
-        <h3>${esc(p.name)}: ${esc(p.type)}</h3>
+        <h3><a href="/projects/${slug(p)}/">${esc(p.name)}</a>: ${esc(p.type)}</h3>
         <p>${esc(p.overview)}</p>
         <p>${esc(p.problemSolves || '')}</p>
         <p>Tech: ${esc(p.tech.join(', '))}</p>
@@ -192,7 +279,7 @@ function llmsTxt(full = false) {
     ...d.experience.map((e) => `- ${e.role}, ${e.org} (${e.duration}): ${e.description}`),
     '',
     '## Projects',
-    ...d.projects.map((p) => `- ${p.github ? `[${p.name}](${p.github.replace(/\.git$/, '')})` : p.name}: ${p.type}. ${p.overview}`),
+    ...d.projects.map((p) => `- [${p.name}](${projectUrl(p)}): ${p.type}. ${p.overview}${p.github ? ` Code: ${p.github.replace(/\.git$/, '')}` : ''}`),
     '',
     '## Skills',
     ...Object.entries(d.skills).map(([k, l]) => `- ${d.skillLabels?.[k] || k}: ${l.join(', ')}`),
@@ -217,6 +304,7 @@ function sitemap() {
   const urls = [
     { loc: `${SITE}/`, priority: '1.0' },
     { loc: `${SITE}/resume.pdf`, priority: '0.8' },
+    ...d.projects.map((p) => ({ loc: projectUrl(p), priority: '0.7' })),
   ]
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -239,6 +327,9 @@ export default function seoPlugin() {
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
+        const pm = req.url?.split('?')[0].match(/^\/projects\/([^/]+)\/?$/)
+        const proj = pm && d.projects.find((p) => slug(p) === pm[1].toLowerCase())
+        if (proj) { res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.end(projectPage(proj)) }
         const map = { '/llms.txt': () => llmsTxt(false), '/llms-full.txt': () => llmsTxt(true), '/sitemap.xml': sitemap }
         const fn = map[req.url?.split('?')[0]]
         if (!fn) return next()
@@ -250,6 +341,7 @@ export default function seoPlugin() {
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxt(false) })
       this.emitFile({ type: 'asset', fileName: 'llms-full.txt', source: llmsTxt(true) })
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() })
+      for (const p of d.projects) this.emitFile({ type: 'asset', fileName: `projects/${slug(p)}/index.html`, source: projectPage(p) })
     },
   }
 }
