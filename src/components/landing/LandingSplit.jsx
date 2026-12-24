@@ -69,7 +69,7 @@ export default function LandingSplit({ onExplore, onQuickView, onTerminal }) {
   const [leaving, setLeaving] = useState(null)
   const [value, setValue] = useState('')
   const leavingRef = useRef(false)
-  const wonCount = achievements.filter((a) => /winner|top 5/i.test(a)).length
+  const wonCount = achievements.filter((a) => /winner/i.test(a)).length
 
   // the seam eases towards the pointer; one rAF loop writes a single CSS variable
   useEffect(() => {

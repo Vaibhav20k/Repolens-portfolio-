@@ -55,7 +55,7 @@ export default function Navigation({ onQuickView }) {
             {l.label}
           </a>
         ))}
-        <a href="https://vaibhav20k.github.io/blog/" target="_blank" rel="noopener noreferrer">Blog</a>
+        <a href="https://blog.vaibhavos.indevs.in/" target="_blank" rel="noopener noreferrer">Blog</a>
         <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
         <a className={styles.iconLink} href={links.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp me" title="WhatsApp me"><WhatsAppIcon /></a>
         <a className={styles.iconLink} href={links.call} aria-label="Call me" title="Call me"><PhoneIcon /></a>

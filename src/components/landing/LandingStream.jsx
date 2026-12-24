@@ -51,7 +51,7 @@ export default function LandingStream({ onExplore, onQuickView, onTerminal }) {
   stateRef.current.leaving = leaving
 
   // wins only (competition results), capped so the phone footer stays short
-  const wonList = achievements.filter((a) => /winner|top 5/i.test(a))
+  const wonList = achievements.filter((a) => /winner/i.test(a))
   const wins = wonList.map((a) => a.split(' - ')[0])
   const host = siteUrl.replace(/^https?:\/\//, '')
 

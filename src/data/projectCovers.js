@@ -27,16 +27,16 @@ export const projectCovers = {
   },
   orbitair: {
     accent: '#fbbf24',
-    cmd: 'rank --event nasa-space-apps',
-    big: 'Top 5',
-    unit: 'in India · 823 teams',
-    rows: [['Event', 'NASA Space Apps 2025'], ['Result', 'Top 5 in India'], ['Teams', '823']],
+    cmd: 'map --layer air-quality',
+    big: '2025',
+    unit: 'NASA Space Apps finalist',
+    rows: [['Event', 'NASA Space Apps 2025'], ['Result', 'Finalist'], ['Data', 'ground + weather']],
   },
   communityos: {
     accent: '#f472b6',
     cmd: 'deploy --agents swarm',
     big: '1st',
-    unit: 'place · Paytm Agent{A}thon',
+    unit: 'place · Paytm GenAI',
     rows: [['Backend', 'multi-agent FastAPI'], ['Frontend', 'Next.js 15'], ['Search', 'semantic embeddings']],
   },
   jarvis: {

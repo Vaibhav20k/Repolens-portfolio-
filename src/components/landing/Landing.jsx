@@ -57,7 +57,7 @@ export default function Landing({ onExplore, onQuickView, onTerminal }) {
   const leavingRef = useRef(false)
 
   // wins only: competition results, not certificates or selections
-  const wonList = achievements.filter((a) => /winner|top 5/i.test(a))
+  const wonList = achievements.filter((a) => /winner/i.test(a))
   const wins = wonList.map((a) => a.split(' - ')[0])
   const host = siteUrl.replace(/^https?:\/\//, '')
 

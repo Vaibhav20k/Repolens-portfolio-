@@ -18,7 +18,7 @@ const today = () => new Date().toISOString().slice(0, 10)
 const awardTitle = (a) => a.split(' - ')[0]
 const awardText = (a) => a.split(' - ').slice(1).join(' - ') || a
 
-const sameAs = [d.contact.github, d.contact.linkedin, d.contact.instagram, 'https://vaibhav20k.github.io/blog/']
+const sameAs = [d.contact.github, d.contact.linkedin, d.contact.instagram, 'https://blog.vaibhavos.indevs.in/']
 
 const knowsAbout = [
   'Machine Learning', 'Data Science', 'Deep Learning', 'Large Language Models',
@@ -215,7 +215,7 @@ function staticHtml() {
     <p>${esc(d.summary)}</p>
     <nav aria-label="Main">
       <a href="#about">About</a> · <a href="#work">Work</a> · <a href="#faq">FAQ</a> · <a href="#contact">Contact</a> ·
-      <a href="/resume.pdf">Résumé (PDF)</a> · <a href="https://vaibhav20k.github.io/blog/">Blog</a>
+      <a href="/resume.pdf">Résumé (PDF)</a> · <a href="https://blog.vaibhavos.indevs.in/">Blog</a>
     </nav>
   </header>
   <main>

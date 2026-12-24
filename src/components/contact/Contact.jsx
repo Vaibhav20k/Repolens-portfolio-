@@ -11,7 +11,7 @@ export default function Contact() {
     { label: 'GitHub', href: contact.github },
     { label: 'LinkedIn', href: contact.linkedin },
     { label: 'Instagram', href: contact.instagram },
-    { label: 'Blog', href: 'https://vaibhav20k.github.io/blog/' },
+    { label: 'Blog', href: 'https://blog.vaibhavos.indevs.in/' },
   ]
 
   return (

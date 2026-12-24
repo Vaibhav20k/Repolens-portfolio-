@@ -9,8 +9,8 @@ export const portfolioData = {
   siteUrl: "https://vaibhavos.indevs.in",
   title: "B.Tech CS Undergraduate | Machine Learning Engineer | AI Engineer",
   roles: ["Machine Learning Engineer", "AI Engineer", "Full-Stack AI Builder"],
-  summary: "Vaibhav Kandpal is a machine learning engineer and B.Tech Computer Science undergraduate from New Delhi, India (ADGIPS, 2024–2028). He takes models from data to production across classical ML, deep learning and computer vision, graph neural networks and LLM agents, plus the MLOps around them. He is an AI Engineering Intern at Magppie and Sunrooof, built real-time fraud detection at 0.982 AUC-ROC with sub-50 ms p95 inference, and won first place at the Paytm Agent{A}thon and the Elastic × Google Cloud Hacknight.",
-  heroLine: "B.Tech CSE at ADGIPS Delhi. AI Engineering Intern at Magppie and Sunrooof. 1st place at Paytm Agent{A}thon and Elastic × Google Cloud Hacknight, top 5 in India at NASA Space Apps.",
+  summary: "Vaibhav Kandpal is a machine learning engineer and B.Tech Computer Science undergraduate from New Delhi, India (ADGIPS, 2024–2028). He takes models from data to production across classical ML, deep learning and computer vision, graph neural networks and LLM agents, plus the MLOps around them. He is an AI Engineering Intern at Magppie and Sunrooof, built real-time fraud detection at 0.982 AUC-ROC with sub-50 ms p95 inference, and won first place at the Paytm GenAI hackathon and the Elastic × Google Cloud Hacknight.",
+  heroLine: "B.Tech CSE at ADGIPS Delhi. AI Engineering Intern at Magppie and Sunrooof. 1st place at Paytm GenAI and Elastic × Google Cloud Hacknight, NASA Space Apps finalist.",
   education: [
     {
       degree: "B.Tech, Computer Science & Engineering",
@@ -107,26 +107,24 @@ export const portfolioData = {
       name: "OrbitAir",
       image: "/projects/Orbitair.webp",
       thumb: "/projects/Orbitair-sm.webp",
-      type: "Aviation Telemetry & Spatial Intelligence",
-      overview: "An automated real-time aviation telemetry tracker analyzing flight routes, mapping density grids, and predicting airspace occupancy patterns.",
-      description: "OrbitAir is an automated spatial telemetry platform developed for analyzing flight routes and density grids. The system schedules data ingestion scripts to pull transponder feeds, parses high-frequency JSON packets into an optimized PostgreSQL spatial database, and streams live route projections to a responsive React Mapbox dashboard.",
-      problemSolves: "Parses and visualizes dense transponder flight feeds in real time, delivering high-performance spatial queries under 50ms.",
-      architecture: "Python telemetry ingestion pipeline -> normalized spatial PostgreSQL store -> FastAPI REST services -> Mapbox GL vector map renderer.",
+      type: "Air Quality Dashboard (Hackathon Prototype)",
+      overview: "A NASA Space Apps 2025 prototype that puts hyperlocal air quality on a map, built around NASA TEMPO satellite, ground sensor and weather data.",
+      description: "OrbitAir is a hackathon prototype for hyperlocal air quality. A React dashboard shows a Leaflet map and charts, and a FastAPI service serves ground sensor (PM2.5, NO2) and weather readings from SQLite. The forecast charts currently use sample data.",
+      problemSolves: "Shows how air quality differs street by street in a form people can read at a glance.",
+      architecture: "FastAPI REST service over SQLite (ground sensor and weather tables) -> React dashboard with Leaflet map and Recharts.",
       techStack: {
-        languages: ["Python", "TypeScript", "JavaScript", "SQL"],
+        languages: ["Python", "TypeScript", "SQL"],
         frameworks: ["FastAPI", "React", "Tailwind CSS"],
-        mlAi: ["Spatial Route Prediction", "Density Grid Modeling"],
-        databases: ["PostgreSQL (Spatial Indexing)"],
-        tools: ["Mapbox GL", "Docker", "Vercel"]
+        mlAi: [],
+        databases: ["SQLite"],
+        tools: ["Leaflet", "Recharts"]
       },
-      tech: ["Python", "FastAPI", "React", "PostgreSQL", "Mapbox GL", "Tailwind CSS", "Docker"],
-      github: "https://github.com/Vaibhav20k/OrbitAir",
-      live: "https://orbitair-telemetry.vercel.app",
+      tech: ["Python", "FastAPI", "React", "TypeScript", "SQLite", "Leaflet"],
+      github: "https://github.com/Vaibhav20k/ORBIT-AIR",
       highlights: [
-        "NASA Space Apps Challenge 2025: Top 5 in India (823 teams).",
-        "Python telemetry parser handling high-frequency JSON packets without dropping frames.",
-        "Optimized PostgreSQL spatial indexing filters to query thousands of active flights under 50ms.",
-        "Interactive Mapbox flight trail renderer computing live route projections on user interaction."
+        "NASA Space Apps Challenge 2025 finalist.",
+        "Leaflet map of air quality with Recharts trend and category views.",
+        "FastAPI endpoints for ground sensor readings with bounding-box filtering."
       ]
     },
     {
@@ -175,7 +173,7 @@ export const portfolioData = {
       tech: ["Next.js 15", "FastAPI", "Multi-Agent AI", "Python", "TypeScript", "Tailwind CSS", "LangChain"],
       github: "https://github.com/Vaibhav20k/CommuneOS",
       highlights: [
-        "PAYTM AGENT{A}THON WINNER — Grabbed 1st place in Paytm office for autonomous community operations.",
+        "PAYTM GENAI WINNER — Grabbed 1st place in Paytm office for autonomous community operations.",
         "Engineered multi-agent orchestration for dynamic welcome roadmaps and mentor-mentee pairing.",
         "Real-time operational dashboard with member engagement radar charts and churn risk telemetry.",
         "Context-aware resource discovery using semantic vector embeddings."
@@ -319,9 +317,10 @@ export const portfolioData = {
   ],
 
   achievements: [
-    "Paytm Agent{A}thon Winner - First place at the GenAI Hackathon (Paytm Agent{A}thon), 2026, as part of the team behind CommunityOS, an AI-native community OS on a multi-agent FastAPI backend.",
+    "Paytm GenAI Winner - First place at the Paytm GenAI hackathon (Agent{A}thon), 2026, as part of the team behind CommunityOS, an AI-native community OS on a multi-agent FastAPI backend.",
     "Elastic × Google Cloud Hacknight Winner - Part of the winning team in Delhi, 2026, behind Vayu Watch, a real-time Delhi air-quality and public-health platform with Gemini-generated alerts and a live history searchable in Elasticsearch.",
-    "NASA Space Apps Challenge, Top 5 in India - Finished top 5 in India out of 823 teams in 2025 with OrbitAir.",
+    "NASA Space Apps Challenge Finalist - Finalist in 2025 with OrbitAir.",
+    "Amazon ML Challenge - Competed in 2026.",
     "Smart India Hackathon 2025 - Selected to represent ADGIPS, Delhi.",
     "Deloitte Australia Data Analytics Job Simulation - Forage certified (Jul 2025).",
   ],
@@ -329,11 +328,11 @@ export const portfolioData = {
   faq: [
     {
       q: "Who is Vaibhav Kandpal?",
-      a: "Vaibhav Kandpal is a machine learning engineer from New Delhi, India. He studies B.Tech Computer Science at ADGIPS (2024–2028), is an AI Engineering Intern at Magppie and Sunrooof, and builds real-time machine learning, MLOps, RAG and multi-agent AI systems."
+      a: "Vaibhav Kandpal is a machine learning engineer from New Delhi, India. He studies B.Tech Computer Science at ADGIPS (2024–2028), is an AI Engineering Intern at Magppie and Sunrooof, and builds real-time machine learning, MLOps, RAG and multi-agent AI systems. He is not the cricketer of the same name."
     },
     {
       q: "What has Vaibhav Kandpal won?",
-      a: "As part of winning teams, he took first place at the Paytm Agent{A}thon (CommunityOS) and won the Elastic × Google Cloud Hacknight in Delhi (Vayu Watch). He finished in the top 5 in India, out of 823 teams, at the NASA Space Apps Challenge 2025 with OrbitAir, and was selected for Smart India Hackathon 2025."
+      a: "As part of winning teams, he took first place at the Paytm GenAI hackathon (CommunityOS) and won the Elastic × Google Cloud Hacknight in Delhi (Vayu Watch). He was a finalist at the NASA Space Apps Challenge 2025 with OrbitAir, and was selected for Smart India Hackathon 2025."
     },
     {
       q: "What are Vaibhav Kandpal's main skills?",
@@ -362,7 +361,7 @@ export const portfolioData = {
     stats: [
       { id: "auc", label: "Fraud model AUC-ROC", value: "0.982" },
       { id: "p95", label: "p95 inference", value: "< 50 ms" },
-      { id: "nasa", label: "NASA Space Apps", value: "Top 5 in India" },
+      { id: "nasa", label: "NASA Space Apps", value: "Finalist" },
       { id: "tests", label: "RCAI tests", value: "160 passing" }
     ]
   },
