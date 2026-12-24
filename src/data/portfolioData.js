@@ -236,25 +236,25 @@ export const portfolioData = {
       name: "RCAI",
       image: "/projects/RCAI.webp",
       thumb: "/projects/RCAI-sm.webp",
-      type: "Evidence-Driven Autonomous Root Cause Analysis",
-      overview: "An autonomous AI system that investigates software incidents by evaluating competing hypotheses, gathering diagnostic evidence with cryptographic provenance, and executing bounded remediations.",
-      description: "RCAI (Root Cause Analysis Intelligence) automates production incident investigation and SRE triage. It actively generates competing failure hypotheses from metric anomalies, executes targeted diagnostic tools to collect evidence, cryptographically signs evidence provenance, gates remediations with deterministic policies, and independently verifies live system recovery.",
-      problemSolves: "Eliminates high MTTR (Mean Time to Resolution) and human guesswork during complex distributed systems outages.",
-      architecture: "Modular autonomous investigation loop featuring hypothesis generation, information-gain evidence selection, cryptographic audit trails, policy gates, and verification probes.",
+      type: "Root Cause Analysis Desktop App",
+      overview: "A free, open-source app for Windows and Mac that checks a website or service, finds why it is failing and shows its proof.",
+      description: "RCAI (Root Cause Analysis Intelligence) compares several possible causes of a problem and picks the most useful check next. It reads logs, Prometheus metrics, release history and health checks, also through Grafana. If the proof is weak, it names no cause instead of guessing. A fix runs only after a person approves it.",
+      problemSolves: "Uptime tools say that a site is down. RCAI looks for the reason, in plain words and with evidence.",
+      architecture: "Investigation loop: competing hypotheses, next check chosen by expected information gain, weighted evidence rules, a confidence limit, server-side approval of fixes and a check of the result. Rules are the default engine; LLM backends are optional.",
       techStack: {
-        languages: ["Python", "TypeScript", "SQL"],
-        frameworks: ["FastAPI", "Next.js / React", "Pydantic", "Uvicorn"],
-        mlAi: ["Hypothesis Evaluation Engines", "Bayesian Confidence Scoring", "LLM Reasoning"],
-        databases: ["PostgreSQL", "SQLite", "Redis"],
-        tools: ["Docker", "Pytest (160 passing tests)", "OpenTelemetry", "Render", "Vercel", "Prometheus"]
+        languages: ["Python", "JavaScript", "SQL"],
+        frameworks: ["FastAPI", "Pydantic", "Uvicorn"],
+        mlAi: ["Hypothesis evaluation", "Information-gain check selection", "Optional LLM backends (Ollama, hosted)"],
+        databases: ["SQLite"],
+        tools: ["Prometheus", "Grafana", "Loki", "Docker", "Pytest", "GitHub Actions", "PyInstaller"]
       },
-      tech: ["Python", "FastAPI", "Bayesian Inference", "Docker", "Next.js", "PostgreSQL", "Pytest"],
+      tech: ["Python", "FastAPI", "Prometheus", "Grafana", "Loki", "Docker", "Pytest"],
       github: "https://github.com/Vaibhav20k/RCAI",
       highlights: [
-        "LLM agent that diagnoses microservice incidents by testing competing hypotheses and choosing diagnostic tools by expected information gain.",
-        "Benchmarked LLM backends on a 47-scenario evaluation suite: the GPT-4o backend diagnosed 86.7% of core scenarios against 40.0% for a static-rules baseline.",
-        "Every piece of evidence is tagged with SHA-256 provenance, so each diagnosis can be audited.",
-        "5-tier tool-calling safety policy gating bounded remediation, validated by 160 passing tests."
+        "Released as a desktop app for Windows and Mac (Apple Silicon); websites, logs and results stay on the user's computer.",
+        "72 of 74 acceptable outcomes on a benchmark of simulated faults, with no confident wrong diagnosis.",
+        "Tested on a running fraud-detection system (DualSentry): it named a stopped ML service from Prometheus data read through Grafana, and blamed nothing when all services were healthy.",
+        "Names a stopped program only if the user marked it as needed, it is down, and requests began to fail after it stopped."
       ]
     },
     {
@@ -362,7 +362,7 @@ export const portfolioData = {
       { id: "auc", label: "Fraud model AUC-ROC", value: "0.982" },
       { id: "p95", label: "p95 inference", value: "< 50 ms" },
       { id: "nasa", label: "NASA Space Apps", value: "Finalist" },
-      { id: "tests", label: "RCAI tests", value: "160 passing" }
+      { id: "rcai", label: "RCAI benchmark", value: "72 of 74" }
     ]
   },
 

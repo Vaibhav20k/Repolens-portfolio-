@@ -13,10 +13,10 @@ export const projectCovers = {
   },
   rcai: {
     accent: '#60a5fa',
-    cmd: 'bench --suite 47-scenarios',
-    big: '86.7%',
-    unit: 'core scenarios diagnosed',
-    rows: [['GPT-4o backend', '86.7%'], ['Static rules', '40.0%'], ['Safety tiers', '5'], ['Tests passing', '160']],
+    cmd: 'bench --suite 74-scenarios',
+    big: '72/74',
+    unit: 'acceptable benchmark outcomes',
+    rows: [['Confident wrong', '0'], ['Faults', 'simulated'], ['Live test', 'DualSentry'], ['Apps', 'Windows · Mac']],
   },
   roomform: {
     accent: '#a78bfa',
