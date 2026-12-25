@@ -2,6 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
+      "autodiscoverUrlBlocklist": ["/google40cc44a834496da3.html"],
       "numberOfRuns": 3
     },
     "assert": {
