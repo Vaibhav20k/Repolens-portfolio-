@@ -7,9 +7,9 @@ export const projectCovers = {
   DualSentry: {
     accent: '#34d399',
     cmd: 'score --stream transactions',
-    big: '0.982',
+    big: '0.978',
     unit: 'AUC-ROC · p95 under 50 ms',
-    rows: [['F1', '0.899'], ['Precision', '91.4%'], ['Recall', '88.6%'], ['Isolation Forest F1', '0.764']],
+    rows: [['PR-AUC', '0.344'], ['Precision', '61.0%'], ['Recall', '31.8%'], ['Fraud rate', '0.07%']],
   },
   rcai: {
     accent: '#60a5fa',

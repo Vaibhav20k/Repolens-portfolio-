@@ -9,7 +9,7 @@ export const portfolioData = {
   siteUrl: "https://vaibhavos.indevs.in",
   title: "B.Tech CS Undergraduate | Machine Learning Engineer | AI Engineer",
   roles: ["Machine Learning Engineer", "AI Engineer", "Full-Stack AI Builder"],
-  summary: "Vaibhav Kandpal is a machine learning engineer and B.Tech Computer Science undergraduate from New Delhi, India (ADGIPS, 2024–2028). He takes models from data to production across classical ML, deep learning and computer vision, graph neural networks and LLM agents, plus the MLOps around them. He is an AI Engineering Intern at Magppie and Sunrooof, built real-time fraud detection at 0.982 AUC-ROC with sub-50 ms p95 inference, and won first place at the Paytm GenAI hackathon and the Elastic × Google Cloud Hacknight.",
+  summary: "Vaibhav Kandpal is a machine learning engineer and B.Tech Computer Science undergraduate from New Delhi, India (ADGIPS, 2024–2028). He takes models from data to production across classical ML, deep learning and computer vision, graph neural networks and LLM agents, plus the MLOps around them. He is an AI Engineering Intern at Magppie and Sunrooof, built real-time fraud detection at 0.978 AUC-ROC with sub-50 ms p95 inference, and won first place at the Paytm GenAI hackathon and the Elastic × Google Cloud Hacknight.",
   heroLine: "B.Tech CSE at ADGIPS Delhi. AI Engineering Intern at Magppie and Sunrooof. 1st place at Paytm GenAI and Elastic × Google Cloud Hacknight, NASA Space Apps finalist.",
   education: [
     {
@@ -70,7 +70,7 @@ export const portfolioData = {
       tech: ["Python", "Go", "FastAPI", "XGBoost", "PostgreSQL", "Redis", "Apache Kafka", "Docker"],
       github: "https://github.com/Vaibhav20k/DualSentry-model.git",
       highlights: [
-        "Trained an XGBoost classifier on the IBM AML transactions dataset with 20+ leakage-free behavioral features, reaching 0.982 AUC-ROC and 0.899 F1 (91.4% precision, 88.6% recall) against a 0.764 F1 Isolation Forest baseline, with sub-50 ms p95 inference for real-time allow, review and block decisions.",
+        "Trained an XGBoost classifier on 12M IBM AML transactions (0.07% fraud) with 15 behavioral features, reaching 0.978 AUC-ROC and 0.344 PR-AUC (about 470x random) on a 1.8M-row held-out set (31.8% recall at 61.0% precision), with sub-50 ms p95 inference for real-time allow, review and block decisions.",
         "Built the MLOps layer: versioned model registry with zero-downtime hot-swapping, drift monitoring and an automated retraining pipeline, streaming events from gRPC through Kafka to PostgreSQL.",
         "Architected the event-driven backend on Apache Kafka to decouple transaction ingestion, inference, and alerts.",
         "Hybrid ML-based fraud detection with configurable risk thresholds and rule-based validation minimizing false positives."
@@ -359,7 +359,7 @@ export const portfolioData = {
     ],
     chips: ["PyTorch", "FastAPI", "XGBoost"],
     stats: [
-      { id: "auc", label: "Fraud model AUC-ROC", value: "0.982" },
+      { id: "auc", label: "Fraud model AUC-ROC", value: "0.978" },
       { id: "p95", label: "p95 inference", value: "< 50 ms" },
       { id: "nasa", label: "NASA Space Apps", value: "Finalist" },
       { id: "rcai", label: "RCAI benchmark", value: "72 of 74" }
